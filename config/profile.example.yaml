@@ -1,0 +1,107 @@
+# TEMPLATE — copy to config/profile.yaml and fill in your own details (profile.yaml is git-ignored).
+# Candidate profile — used for matching, LLM scoring and (Phase 2) form filling.
+# Edit freely. Nothing here is sent anywhere except to Claude (via your Claude Code login).
+
+name: Your Name
+email: you@example.com
+phone: "+91 9XXXXXXXXX"
+location: Delhi, India
+links:
+  linkedin: "https://www.linkedin.com/in/your-profile"
+  github: "https://github.com/your-handle"
+  leetcode: "https://leetcode.com/u/your-handle/"
+resume_pdf: /absolute/path/to/your_resume.pdf
+
+current_company: "DIRO"          # jobs from your current employer are always excluded
+current_title: Full Stack AI Developer
+
+experience:
+  full_time_years: 1.4
+  internship_months: 7
+
+compensation:
+  current_ctc_lpa: 0.0
+  current_fixed_lpa: 0.0
+  expected_ctc_answer: "XX LPA fixed (negotiable)"
+  # Soft targets — used only to show/rank, NEVER to hide jobs.
+  target_base_lpa_ncr: 12
+  target_base_lpa_blr_mum: 18
+
+notice_period:
+  answer: "1 month; early release possible — can join within 15 days"
+  days: 30
+  can_join_in_days: 15
+
+preferences:
+  work_modes: [onsite, hybrid, remote]
+  stability: >-
+    Strongly prefers established companies with a settled product (listed companies,
+    MNC/GCC tech centres, profitable or well-funded late-stage). Avoid early-stage
+    startups that may shut down.
+
+target_roles: [Full Stack Developer, AI Developer, AI Engineer, Software Developer, Software Engineer]
+
+# Compact resume used in LLM prompts (keep it short — it is sent with every scoring batch).
+summary_for_llm: |
+  Full Stack AI Developer, ~1.4 yrs full-time at DIRO (fintech/RegTech, Delhi) + ~7 months internships. B.Tech IT, Delhi Technological University (2025).
+  Built : bank-statement extraction service (Python, FastAPI, Cloud SQL; LLM-assisted; 96% accuracy across 100+ banks);
+  balance-extraction service with second-model verification (98%); PaddleOCR service on GCP GPU VM (FastAPI, Gunicorn, S3 caching);
+  NL-to-SQL transaction chatbot (Node.js, Express, PostgreSQL, read-only + tenant-scoped queries);
+  Backstage developer portal with 8 custom TypeScript plugins used by 30 engineers; Google Chat bot (GCP Pub/Sub) for LLM cost governance (430K+ calls/month).
+  Projects: LangGraph self-healing CI fix agent (Tree-sitter, Docker sandbox, PostgreSQL checkpoints); LLM regression-testing pipeline (Pytest, GitHub Actions, MLflow, LLM-judge).
+  Research: ICDSA 2025 (ViT forgery detection), ICIVC 2025 (image captioning, PyTorch).
+  Skills: Python, JavaScript/TypeScript, Node.js, Express, FastAPI, React, Vue, PostgreSQL, MySQL, MongoDB, ClickHouse, Redis, Temporal,
+  GCP, Docker, Kubernetes, GitHub Actions, LLM apps (extraction, NL2SQL, agents, evals), Langfuse, Sentry, New Relic.
+
+# Standard answers used when filling application forms (Phase 2). Edit anything.
+# Demographic questions (gender, ethnicity, disability, veteran) are never auto-filled: you answer those yourself.
+form_answers:
+  first_name: Your
+  last_name: Name
+  city: New Delhi
+  current_location: "New Delhi, India"
+  current_company_full: "DIRO (Internet Original Documents, Inc.)"
+  total_experience_years: "1.4"
+  total_experience_whole_years: "2"   # for whole-number fields/dropdowns (user choice: counts internships)
+  total_experience_text: "1 year 5 months full-time + 7 months internships"
+  current_ctc: "X LPA (Y LPA fixed + variable)"
+  expected_ctc: "XX LPA fixed (negotiable)"
+  notice_period: "1 month; early release possible — can join within 15 days"
+  earliest_start: "Within 15–30 days (1-month notice, early release possible)"
+  authorized_to_work_in_india: "Yes"
+  needs_visa_sponsorship: "No"
+  willing_to_relocate: "Yes — Delhi NCR preferred; open to Bengaluru/Mumbai"
+  education_school: "Delhi Technological University"
+  education_degree: "B.Tech, Information Technology"
+  graduation_year: "2025"
+  cgpa: "X.X / 10"
+  how_did_you_hear: "Company careers page"
+
+# Years of experience per skill: used for "How many years of experience with X?" questions (counts internships).
+skill_years:
+  Python: 2
+  JavaScript: 2
+  Node.js: 1.5
+  Express: 1.5
+  React: 2
+  TypeScript: 1
+  FastAPI: 1.5
+  SQL: 2
+  PostgreSQL: 2
+  MySQL: 2
+  MongoDB: 1
+  Redis: 1
+  LLM / GenAI / RAG / Prompt engineering: 1.5
+  LangChain / LangGraph: 1
+  Docker: 1.5
+  Kubernetes: 1
+  GCP: 1.5
+  AWS: 0.5
+  CI/CD (GitHub Actions): 1.5
+  Machine Learning / PyTorch / Computer Vision: 1
+  Java / .NET / Go / Angular / PHP: 0
+relocation: "Yes for Delhi NCR; yes for Bengaluru/Mumbai"
+work_mode_ok: "Office, hybrid or remote"
+linkedin_numeric_answers: {current_ctc: 0, expected_ctc: 0, notice_days: 30}   # LinkedIn wants plain numbers
+gender: ""                         # used only where a form makes it mandatory
+citizenship: Indian citizen        # authorized to work in India; no sponsorship needed

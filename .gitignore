@@ -1,0 +1,13 @@
+.venv/
+data/
+__pycache__/
+*.pyc
+config/resume.pdf
+browser_profiles/
+config/profile.yaml
+operator_tools/**/last.json
+operator_tools/**/*.jsonl
+operator_tools/**/*.json
+*.log
+.DS_Store
+.claude/

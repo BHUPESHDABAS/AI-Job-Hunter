@@ -1,0 +1,98 @@
+# Job Hunter settings
+
+linkedin:
+  enabled: false               # logged-out search; replaced by logged-in search under portals
+  keywords:
+    - Full Stack Developer
+    - AI Engineer
+    - Software Engineer
+    - Software Developer
+    - Python Developer
+    - Generative AI Engineer
+    - Backend Developer
+    - Node.js Developer
+  locations:
+    - "Gurugram, Haryana, India"
+    - "Noida, Uttar Pradesh, India"
+    - "Delhi, India"
+  remote_india: true            # also search "India" with the Remote filter
+  posted_within: r604800        # r86400 = 24h, r604800 = 7 days
+  experience_levels: "1,2,3"      # 1=intern 2=entry 3=associate 4=mid-senior
+  # Logged-out LinkedIn allows short bursts, then blocks for a few minutes.
+  # So each run does a rotating slice of searches and continues where the last run stopped.
+  max_searches_per_run: 8       # 32 searches in total → full rotation every 4 runs
+  pages_per_query: 1            # page 1 already returns ~60 jobs
+  delay_seconds: [5, 9]         # polite pacing between requests
+  max_detail_fetches_per_run: 60
+
+ats:
+  enabled: true
+  concurrency: 6
+  workday_search_terms: ["software engineer India", "developer India", "AI engineer India", "full stack India"]
+  workday_pages: 3              # 20 results per page per term
+
+filters:
+  max_age_days: 30              # LinkedIn postings older than this are hidden as stale
+  max_age_days_careers_page: 90 # still live on the company's own site = still open, so allow longer
+
+llm:
+  enabled: true
+  model: haiku                  # haiku = lightest on your plan; sonnet = better judgement
+  min_rule_score: 45            # only jobs above this go to Claude
+  max_jobs_per_day: 200
+  batch_size: 8
+  # Daily cap in "list-price-equivalent USD" as reported by Claude Code.
+  # Stops all LLM work for the day and notifies you when reached.
+  # Calibrate against /usage so this stays within ~30-40% of your daily allowance.
+  daily_budget_usd_equiv: 1.00
+  claude_bin: auto
+
+server:
+  host: 127.0.0.1
+  port: 8765
+
+# Logged-in sites (Phase 2): the tool's own Chrome window, human pacing, hard daily caps.
+browser:
+  daily_page_views:            # stays far below normal human browsing
+    linkedin: 270               # raised 2026-12-11 at your request (recommendation lists + newest-first searches)
+    naukri: 300                 # raised 2026-12-12 for applying after the paging-fix refetch
+    instahyre: 40
+  naukri_applies_per_day: 15   # Naukri itself allows ~50/day; we stay well under
+  delay_seconds: [4, 9]
+
+# Logged-in job search in the tool's Chrome window (rotating searches, human pacing, daily caps above).
+portals:
+  enabled: true
+  naukri:
+    enabled: true
+    # Base keywords + titles of roles you actually applied to (Dec 2026): Gen AI / Agentic / Forward Deployed / LLM.
+    keywords: [Full Stack Developer, AI Engineer, Software Engineer, Python Developer, Generative AI Engineer, Node.js Developer,
+               Backend Developer, Software Developer, Gen AI Engineer, Agentic AI Engineer, Forward Deployed Engineer,
+               LLM Engineer, Python Full Stack Developer, Applied AI Engineer, Software Development Engineer, AI Agent Developer]
+    locations: [delhi-ncr]
+    experience: 2
+    job_age_days: 7
+    searches_per_run: 16      # all keywords every run; + all 4 tabs of your Naukri "recommended jobs"
+    max_pages_per_search: 8   # daily (1-day) runs read every page; wider windows stop once a page has only stored jobs
+    details_per_run: 45       # full descriptions, profile-recommended jobs first
+    recommended: true         # Handpicked for you / Applies / Preferences / You might like
+    max_new_per_run: 50       # only the 50 best new jobs per run are shown; the rest go to Filtered out with the reason
+  linkedin:
+    enabled: true
+    keywords: [Full Stack Developer, AI Engineer, Software Engineer, Generative AI Engineer, Python Developer, Backend Developer,
+               Agentic AI Engineer, Forward Deployed Engineer, LLM Engineer, Software Development Engineer]
+    locations: [Gurugram, Noida, Delhi, India remote]
+    experience_levels: "2,3"     # LinkedIn f_E: 2 = entry, 3 = associate
+    searches_per_run: 10        # 40 keyword×location searches → all covered every 4 runs
+    max_pages: 3                # newest first; stops early once a page has only known jobs
+    details_per_run: 35         # recommendation lists are read first
+    recommended: true           # Jobs home: "based on your preferences", "match your profile", "top applicant"
+    max_new_per_run: 50
+    special_passes: true        # once a day: 'Under 10 applicants' + 'In your network' pools per location
+    pass_keyword: software engineer
+
+# For LinkedIn/Naukri jobs, look for the same role on the company's own careers page (fewer applicants there).
+careers_match:
+  enabled: true
+  max_jobs_per_run: 60
+  max_discover_per_run: 30

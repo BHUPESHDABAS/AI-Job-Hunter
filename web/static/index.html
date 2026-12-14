@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Job Hunter</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="/static/style.css?v=1796938802">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="logo">JH</span>Job Hunter</div>
+    <div class="topbar-right">
+      <span id="lastRun" class="muted small"></span>
+      <span id="budget" class="budget small" title="Claude usage today vs. your daily cap"></span>
+      <button id="runQuick" class="btn" title="Careers pages only — fast">Careers only</button>
+      <button id="runFull" class="btn primary">Run now</button>
+      <div class="me"><div class="avatar" id="meInitials"></div><div class="who"><b id="meName"></b><span id="meTitle"></span></div></div>
+    </div>
+  </header>
+
+  <div id="banner" class="banner hidden"></div>
+
+  <div class="page-head">
+    <h1 class="page-title" id="pageTitle">Today's Matches</h1>
+    <p class="page-sub" id="pageSub"></p>
+  </div>
+
+  <section class="stats" id="stats"></section>
+
+  <nav class="tabs" id="tabs">
+    <button data-tab="today" class="active">Today <span class="tabcount" id="tc-today"></span></button>
+    <button data-tab="all">All pending <span class="tabcount" id="tc-all"></span></button>
+    <button data-tab="careers">Careers pages <span class="tabcount" id="tc-careers"></span></button>
+    <button data-tab="linkedin">LinkedIn <span class="tabcount" id="tc-linkedin"></span></button>
+    <button data-tab="naukri">Naukri <span class="tabcount" id="tc-naukri"></span></button>
+    <button data-tab="applied">Applied <span class="tabcount good" id="tc-applied"></span></button>
+    <button data-tab="pipeline">Pipeline</button>
+    <button data-tab="companies">Companies</button>
+    <button data-tab="runs">Runs</button>
+    <button data-tab="hidden">Filtered out <span class="tabcount" id="tc-hidden"></span></button>
+  </nav>
+
+  <main>
+    <section id="view-jobs">
+      <div class="filters">
+        <input id="fq" type="search" placeholder="Search title, company, description">
+        <select id="floc">
+          <option value="">Any location</option>
+          <option value="ncr">Delhi NCR</option>
+          <option value="remote_india">Remote (India)</option>
+          <option value="india_any">India (unspecified)</option>
+          <option value="metro_high">Bengaluru / Mumbai</option>
+          <option value="india_other">Other India city</option>
+          <option value="remote_unclear">Remote (unclear)</option>
+        </select>
+        <select id="ftier">
+          <option value="">Any company tier</option>
+          <option value="1">Tier 1 — stable</option>
+          <option value="2">Tier 2</option>
+          <option value="3">Tier 3 — risky</option>
+          <option value="unknown">Unknown</option>
+        </select>
+        <select id="fsrc">
+          <option value="">Any source</option>
+          <option value="ats">Company careers page</option>
+          <option value="linkedin">LinkedIn</option>
+          <option value="naukri">Naukri</option>
+        </select>
+        <select id="fposted">
+          <option value="">Posted: any time</option>
+          <option value="0">Posted today</option>
+          <option value="2">Last 3 days</option>
+          <option value="6">Last 7 days</option>
+          <option value="13">Last 14 days</option>
+        </select>
+        <select id="fstatus" class="only-all">
+          <option value="">Any status</option>
+        </select>
+        <select id="freason" class="only-hidden hidden"><option value="">Any reason</option></select>
+        <select id="fsort" class="not-applied">
+          <option value="priority">Sort: priority, then best match</option>
+          <option value="newest">Sort: newest first</option>
+        </select>
+        <label class="minscore">Min score <input id="fmin" type="number" min="0" max="100" step="5" value="0"></label>
+      </div>
+      <div id="reasonBar" class="reasonbar hidden"></div>
+      <div id="jobsMeta" class="muted small"></div>
+      <div id="jobsList" class="list"></div>
+    </section>
+
+    <section id="view-pipeline" class="hidden"><div id="board" class="board"></div></section>
+    <section id="view-companies" class="hidden"><div id="companies"></div></section>
+    <section id="view-runs" class="hidden"><div id="runs"></div></section>
+  </main>
+
+  <aside id="drawer" class="drawer hidden" aria-label="Job details">
+    <div class="drawer-inner" id="drawerBody"></div>
+  </aside>
+  <div id="scrim" class="scrim hidden"></div>
+
+  <script src="/static/app.js?v=1796938802"></script>
+</body>
+</html>

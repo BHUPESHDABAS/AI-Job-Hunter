@@ -1,0 +1,641 @@
+JOBS STILL LEFT TO APPLY — snapshot 2026-12-14
+
+WHERE THE JOBS ARE STORED
+-------------------------
+- Database: data/jobhunter.db (SQLite; git-ignored, stays on this Mac only), table `jobs`.
+    status: new | shortlisted | applied | skipped | recruiter_call      (hidden=1 means the filters removed it)
+    meta.easy_apply = 1/0 (LinkedIn), meta.careers_direct = the company's own apply link saved during the redirect round
+    Remaining queue:  SELECT company,title,location,url FROM jobs WHERE status IN ('new','shortlisted') AND coalesce(hidden,0)=0;
+- Dashboard: http://127.0.0.1:8765  (start: .venv/bin/python -m jobhunter serve) — same data, with filters and status buttons.
+- Ledger export: data/job_ledger.csv (refreshed when applies are recorded).
+- Operator-mode log (Naukri jobs found while browsing live): operator_tools/operator_log.jsonl. The original copy lived in a temp folder
+  that the Mac cleared on restart, so jobs known only from that log are listed by hand below.
+
+
+1. IN PROGRESS / NEEDS YOU
+--------------------------
+  - Lights Out — Junior Software Development Engineer (SDE) (Gurugram (On-site)) [new]  · Easy Apply was mid-way (on-site Qs answered = Yes; 'start immediately?' should be No) — check if it got submitted
+      https://www.linkedin.com/jobs/view/4500128547/
+  - Ericsson — Agentic Backend Engineer - Orchestration (Noida) [new]  · you said you'd apply in your own browser
+      https://jobs.ericsson.com/careers/job/563121777731523?domain=ericsson.com&jobPipeline=LinkedIn&utm_source=linkedin
+      LinkedIn: https://www.linkedin.com/jobs/view/4498678598/
+  - XpertDox — Full Stack Developer (Noida (On-site)) [shortlisted]  · XpertDox — proctored test, yours
+      https://careers.xpertdox.com/
+      LinkedIn: https://www.linkedin.com/jobs/view/4491381815/
+  - XpertDox — Full Stack Developer (MERN) (Noida (On-site)) [shortlisted]  · XpertDox — proctored test, yours
+      https://careers.xpertdox.com/
+      LinkedIn: https://www.linkedin.com/jobs/view/4501340009/
+  - Canibuild — LinkedIn Easy Apply draft; needs your essay upload
+  - Tecziq Solutions — AI Engineer, Noida: apply by email to hr@tecziq.com (role title in subject). Optional (small firm, careers page lists only PHP).
+      https://www.naukri.com/job-listings-191126504419
+
+2. LINKEDIN EASY APPLY (do next)
+--------------------------------
+  - Keen & Able Computers Pvt Ltd — Full Stack Engineer (Noida (On-site)) [new]  · years not stated
+      https://www.linkedin.com/jobs/view/4498398521/
+  - TAC Security — Full Stack Engineer (Delhi, India (On-site)) [new]  · asks 3-5 yrs (stretch)
+      https://www.linkedin.com/jobs/view/4491113840/
+  - Sutra.AI — AI Engineer (Greater Delhi Area) [new]  · asks 3-4 yrs (stretch)
+      https://www.linkedin.com/jobs/view/4476844140/
+  - Snapmint — Backend SDE II (Gurugram (On-site)) [new]  · asks 3-6 yrs (stretch)
+      https://www.linkedin.com/jobs/view/4498144104/
+  - Forage AI — Web Crawling Engineer (India (Remote)) [new]  · asks 3+ yrs web scraping (stretch)
+      https://www.linkedin.com/jobs/view/4500662742/
+
+3. NAUKRI (apply on Naukri)
+---------------------------
+  - KW Homes — AI Product Engineer (Noida(Sector 63)) [new]  · 1+ yrs
+      https://www.naukri.com/job-listings-121226014992
+  - CGI — Specialist Software Engineer - Agentic AI (Bengaluru) [new]  · 2+ yrs, Bengaluru
+      https://www.naukri.com/job-listings-071226503850
+  - Ericsson — Sr LLM Training and Post-Training Engr (Noida) [new]  · 2+ yrs
+      https://www.naukri.com/job-listings-101226500437
+  - Analytic Minds — Remote | Work From Home | Hybrid - Software Developer - 100+ Vacancies (Hybrid - Delhi / NCR) [new]  · remote/hybrid Delhi
+      https://www.naukri.com/job-listings-071226031255
+
+4. COMPANY CAREER PAGES (from tonight's run)
+--------------------------------------------
+  - Qube Research And Technologies — AI Solutions Engineer (Mumbai) [new]  · 2+ yrs, Mumbai — hedge fund, well paid
+      https://job-boards.greenhouse.io/quberesearchandtechnologies/jobs/8964905002
+
+5. REDIRECTED JOBS — SHORTLIST A (fits your experience)
+-------------------------------------------------------
+  - Fujitsu — AI & Automation Solutions Developer (Noida) [new]
+      https://www.jobs.global.fujitsu.com/job/AI-&-Automation-Solutions-Developer/14579-en_US
+      LinkedIn: https://www.linkedin.com/jobs/view/4490508114/
+  - EVS, Inc. — AI Solutions Engineer (India (Remote)) [new]  · 1+ yrs, LLM/RAG/FastAPI
+      https://evs.wd108.myworkdayjobs.com/evsengineeringcareers/job/India-Remote/AI-Solutions-Engineer_JR1285?source=LinkedIn
+      LinkedIn: https://www.linkedin.com/jobs/view/4501399284/
+  - Apple — Software Engineer : AI (Hyderabad) [new]  · 1+ yrs, Hyderabad
+      https://jobs.apple.com/en-us/details/200689026-1052?board=17682
+      LinkedIn: https://www.linkedin.com/jobs/view/4479114439/
+  - MoneyMul — Backend Developer / Engineer (Node.js) (Noida) [new]  · 2 yrs, Node.js
+      https://career.moneymul.com/jobs/Careers/124086000000319009/Backend-Developer-Engineer-Node-js-?source=CareerSite
+      LinkedIn: https://www.linkedin.com/jobs/view/4350572622/
+  - Value at Void™ — Full Stack AI Developer (India (Remote)) [new]  · 2 yrs
+      https://forms.gle/HbPs7wtTuYmMAHZx6
+      LinkedIn: https://www.linkedin.com/jobs/view/4499138396/
+  - Accenture services Pvt Ltd — AI Native Software Engineer (Gurugram) [new]  · 2 yrs (Java-heavy)
+      https://www.accenture.com/in-en/careers/jobdetails?id=ATCI-5440327-S1980152_en&title=AI+Native+Software+Engineer
+      LinkedIn: https://www.linkedin.com/jobs/view/4500123443/
+  - Digile — AI Engineer (India (Remote)) [new]
+      https://www.linkedin.com/jobs/view/4475230966/
+  - HighLevel — Software Development Engineer II (Fullstack) - Contacts (India (Remote)) [new]
+      https://jobs.lever.co/gohighlevel/254ef24c-ff4b-42c9-8b43-603e55e650a3/apply?source=LinkedIn
+      LinkedIn: https://www.linkedin.com/jobs/view/4465944990/
+  - HighLevel — Sr.SDE - Workflow AI (India (Remote)) [new]
+      https://www.linkedin.com/jobs/view/4434549662/
+  - HighLevel — Full Stack Builder (Team of One) (India (Remote)) [new]
+      https://jobs.lever.co/gohighlevel/ce928065-f2cf-4412-a5e7-32677e6f4e4b/apply?source=LinkedIn
+      LinkedIn: https://www.linkedin.com/jobs/view/4380254435/
+  - Amazon — Software Development Engineer II, Amazon Now (Tez) (Gurugram) [new]  · verify years
+      https://www.amazon.jobs/jobs/10603987/software-development-engineer-ii-amazon-now-tez?cmpid=SPLICX0248M&utm_source=linkedin.com&utm_campaign=cxro&utm_medium=social_media&utm_content=job_posting&ss=paid
+      LinkedIn: https://www.linkedin.com/jobs/view/4490782053/
+  - Hudle — SDE-1 (Delhi, India) [new]  · Keka form
+      https://hsquare.keka.com/careers/jobdetails/173208
+      LinkedIn: https://www.linkedin.com/jobs/view/4496885255/
+  - Archer — Data Engineer (Python Frameworks, 2-4 yrs) (Gurugram (Hybrid)) [new]  · 2-4 yrs, data eng
+      https://hackajob.com/job/afd22014-a4a6-11f1-a7b8-0a05e249917d-data-engineer-python-frameworks-2-4-yrs?utm_source=LinkedIn&utm_medium=JobAds&utm_term=Triage&utm_campaign=accenture-data-engineer-python-frameworks-2-4-yrs&job_name=data-engineer-python-frameworks-2-4-yrs&company=accenture&workplace_type=hybrid&city=gurugram&country=india
+      LinkedIn: https://www.linkedin.com/jobs/view/4496879315/
+  - IncubXperts — Software Engineer- AI (Pune Division (Hybrid)) [new]  · 2 yrs, Pune
+      https://incubxperts.zohorecruit.com/jobs/Careers/620458000021335079/Software-Engineer-AI?source=LinkedIn-Basic&embedsource=LinkedIn%2BLimited%2BListings
+      LinkedIn: https://www.linkedin.com/jobs/view/4491812084/
+  - Whipl — Software Engineer (India (Remote)) [new]  · 1+ yrs
+      https://workafy.com/job/software-engineer-1156?utm_source=linkedin&utm_medium=jobs&utm_campaign=whipl_jobs_test&utm_content=software_engineer
+      LinkedIn: https://www.linkedin.com/jobs/view/4500542041/
+
+6. REDIRECTED JOBS — SHORTLIST B (stretch: ask ~3 yrs)
+------------------------------------------------------
+  - Deutsche Telekom Digital Labs — AI Engineer - II (Gurgaon, Haryana, India) [new]
+      https://dtdl.turbohire.co/job/publicjobs/Apqk1QbogxTVlv69EsCjlIe9yIthcS9qMJSjAKZ2iEgIVmZvkNAwf5hpmO%2Fqm_QE?so=li
+      LinkedIn: https://www.linkedin.com/jobs/view/4499226981/
+  - Recrew AI — AI Engineer (Backend & AI Systems) (Delhi, India) [new]
+      https://talent.recrew.ai/careers/ai-engineer-backend-ai-systems-75ae30/apply/
+      LinkedIn: https://www.linkedin.com/jobs/view/4498286939/
+  - 30 Sundays — Software Engineer- Applied AI (Gurugram, Haryana, India) [new]
+      https://careers.30sundays.in/apply/software-engineer-applied-ai-o5iqs5
+      LinkedIn: https://www.linkedin.com/jobs/view/4499838955/
+  - GIGAFORCE — Gigaforce - AI Engineer - GenAI (Noida, Uttar Pradesh, India) [new]
+      https://www.linkedin.com/jobs/view/4497247671/
+  - Hollister Incorporated — Developer II - Application Engineer (Gurugram) [new]
+      https://jobs.hollister.com/Hollister/job/Gurugram-Developer-II-Application-Engineer-HR-122002/1456296800/?utm_source=LINKEDIN&utm_medium=referrer
+      LinkedIn: https://www.linkedin.com/jobs/view/4499244844/
+  - Accenture in India — LLM Full Stack Engineer (Mumbai Metropolitan Region) [new]
+      https://www.linkedin.com/jobs/view/4501052801/
+  - Strac — Software Engineer (India) (Bengaluru (On-site)) [new]
+      https://www.ycombinator.com/companies/strac/jobs/owZm2hV-software-engineer-india?utm_source=syn_li
+      LinkedIn: https://www.linkedin.com/jobs/view/4344492704/
+  - Sydon AI — Forward Deployed AI Engineer Buildathon, Cohort 1 (unpaid training, no tuition) (India (Remote)) [new]
+      https://forms.gle/b2hE7q29wr4pBexx7
+      LinkedIn: https://www.linkedin.com/jobs/view/4499779972/
+
+7. REDIRECTED JOBS — YEARS NOT READ YET (check before applying)
+---------------------------------------------------------------
+  - PFI Innovation Centre India — Actuarial Platform Engineer (Gurgaon (Hybrid)) [new]
+      https://pfiinnovation.talentrecruit.com/career-page/apply/U2FsdGVkX1%252b72HHwFZneYZPsYWCBjl2jhAI5FCSGeLo%253d?share=linkedin
+      LinkedIn: https://www.linkedin.com/jobs/view/4498241881/
+  - PFI Innovation Centre India — Senior Software Engineer, Backend and Platform (Gurugram (Hybrid)) [new]
+      https://pfiinnovation.talentrecruit.com/career-page/apply/U2FsdGVkX194rhB8V9NUNv5UEjgNBy5UtyWlu0lrR6A%253d?share=linkedin
+      LinkedIn: https://www.linkedin.com/jobs/view/4497201266/
+  - EY — DE - Cloud Native AI And Data Engineer - GCP - GDSN02 (Noida) [new]
+      https://careers.ey.com/ey/job/Kolkata-DE-Cloud-Native-AI-And-Data-Engineer-GCP-GDSN02-WB-700091/1435579933/?feedId=337401&utm_source=LinkedInJobPostings&utm_campaign=j2w_linkedin
+      LinkedIn: https://www.linkedin.com/jobs/view/4499136792/
+  - Gilead Sciences — Full Stack AI Engineer (Bengaluru) [new]
+      https://gilead.wd1.myworkdayjobs.com/gileadcareers/job/India---Bengaluru/Full-Stack-AI-Engineer_R0056851?sid=132
+      LinkedIn: https://www.linkedin.com/jobs/view/4496641393/
+  - Alight Solutions — IND IT Software Engineer II (Noida) [new]
+      https://careers.alight.com/us/en/job/ALIGUSR37592EXTERNALENUS
+      LinkedIn: https://www.linkedin.com/jobs/view/4446616835/
+  - Dcluttr — Backend Developer (Gurugram (On-site)) [new]
+      https://docs.google.com/forms/d/e/1FAIpQLScMsVCHNKRL9HIbE2Z_U9SXrf9gXbSpU5svR0rHz6dy6kZ8mg/viewform?usp=sharing&ouid=104229905161478966377
+      LinkedIn: https://www.linkedin.com/jobs/view/4497405422/
+  - SureBright — Software Engineer, Founder’s Office (Delhi (On-site)) [new]
+      https://www.linkedin.com/jobs/view/4490178179/
+  - RekNomics — Full-Stack Developer | Product Engineering (Bengaluru (On-site)) [new]
+      https://t.gohiring.com/h/d5e1a697c5e174c3eea370e6f67381c6f72c47c4808cc90d6f8f4b94338e1f61
+      LinkedIn: https://www.linkedin.com/jobs/view/4494872751/
+  - Cadence — Software Engineer II (Noida) [new]
+      https://cadence.wd1.myworkdayjobs.com/External_Careers/job/NOIDA/Software-Engineer-II_R56033?source=LinkedIn
+      LinkedIn: https://www.linkedin.com/jobs/view/4475461279/
+  - Siemens EDA (Siemens Digital Industries Software) — Software Engineer - Advanced (Noida (Hybrid)) [new]
+      https://jobs.siemens.com/externaljobs/JobDetail/532145?source=LinkedIn&sourceType=PREMIUM_POST_SITE
+      LinkedIn: https://www.linkedin.com/jobs/view/4500653362/
+  - Siemens EDA (Siemens Digital Industries Software) — Software Engineer (Noida (Hybrid)) [new]
+      https://jobs.siemens.com/externaljobs/JobDetail/529345?source=LinkedIn&sourceType=PREMIUM_POST_SITE
+      LinkedIn: https://www.linkedin.com/jobs/view/4491197690/
+  - CSG — Software Dev Engr II (India (Remote)) [new]
+      https://www.linkedin.com/jobs/view/4499350227/
+  - Siemens EDA (Siemens Digital Industries Software) — Software Engineer Associate (Noida (Hybrid)) [new]  · Siemens Associate = C/C++/Qt long shot
+      https://jobs.siemens.com/externaljobs/JobDetail/532381?source=LinkedIn&sourceType=PREMIUM_POST_SITE
+      LinkedIn: https://www.linkedin.com/jobs/view/4499715569/
+
+8. EVERYTHING ELSE STILL OPEN IN THE DATABASE (status new/shortlisted, not hidden) — lower priority
+---------------------------------------------------------------------------------------------------
+
+  [ashby]
+  - Atlys — AI Engineer (Delhi HQ (India)) score 60
+      https://jobs.ashbyhq.com/atlys/bef534e3-4ab4-4c61-a93c-5182d1d70e8c/application
+  - Sarvam AI — Software Development Engineer 2, API Platform (Bengaluru (India)) score 49
+      https://jobs.ashbyhq.com/sarvam/fd9ca9f7-c546-4264-acc6-ee4e58c0e693/application
+
+  [greenhouse]
+  - Qube Research And Technologies — AI Solutions Engineer (Mumbai) score 86
+      https://job-boards.greenhouse.io/quberesearchandtechnologies/jobs/8964905002
+  - Databricks — Forward Deployed Engineer (FDE) (Remote - India) score 58
+      https://databricks.com/company/careers/open-positions/job?gh_jid=8876613002
+  - Databricks — Evergreen - AI Engineer, AI FDE (Mumbai, India) score 55
+      https://databricks.com/company/careers/open-positions/job?gh_jid=8878949002
+  - Qube Research And Technologies — Data Engineer - Commodities (Mumbai) score 52
+      https://job-boards.greenhouse.io/quberesearchandtechnologies/jobs/8977845002
+  - GitLab — Software Engineer, Delivery : Release (Bangalore, India) score 50
+      https://job-boards.greenhouse.io/gitlab/jobs/8916232002
+  - Sauce Labs — Senior Software Engineer (Python, Infrastructure, IAM) (Gurgaon, India) score 47
+      https://job-boards.greenhouse.io/saucelabs/jobs/8303361
+  - Sauce Labs — Web Developer (Gurgaon, India) score 41
+      https://job-boards.greenhouse.io/saucelabs/jobs/8402700
+  - Databricks — Software Engineer (Infrastructure) (Bengaluru, India) score 39
+      https://databricks.com/company/careers/open-positions/job?gh_jid=8829029002
+  - Sauce Labs — Data Engineer (Gurgaon, India) score 37
+      https://job-boards.greenhouse.io/saucelabs/jobs/8402713
+
+  [keka]
+  - Big Oh Tech — AWS GenAI Engineer (Noida, UP, India) score 43
+      https://bigohtech.keka.com/careers/jobdetails/148658
+  - Amantya Technologies — Golang Python Developer (Gurugram, HR, India) score 39
+      https://amantya.keka.com/careers/jobdetails/93433
+
+  [lever]
+  - Spreetail — Software Engineer II (India) score 44
+      https://jobs.lever.co/spreetail/d984a921-7e5b-4738-b363-382dfa2e56e3/apply
+
+  [linkedin]
+  - Ericsson — Agentic Backend Engineer - Orchestration (Noida) score 86
+      https://jobs.ericsson.com/careers/job/563121777731523?domain=ericsson.com&jobPipeline=LinkedIn&utm_source=linkedin
+  - RekNomics — Full-Stack Developer | Product Engineering (Bengaluru (On-site)) score 75
+      https://t.gohiring.com/h/d5e1a697c5e174c3eea370e6f67381c6f72c47c4808cc90d6f8f4b94338e1f61
+  - Apple — Software Engineer : AI (Hyderabad) score 74
+      https://jobs.apple.com/en-us/details/200689026-1052?board=17682
+  - XpertDox — Full Stack Developer (Noida (On-site)) score 74
+      https://careers.xpertdox.com/
+  - TAAS Partners — FullStack AI Engineer (Gurugram, Haryana, India) score 73
+      https://www.linkedin.com/jobs/view/4498082637/
+  - XpertDox — Full Stack Developer (MERN) (Noida (On-site)) score 71
+      https://careers.xpertdox.com/
+  - MoneyMul — Backend Developer / Engineer (Node.js) (Noida) score 70
+      https://career.moneymul.com/jobs/Careers/124086000000319009/Backend-Developer-Engineer-Node-js-?source=CareerSite
+  - Strac — Software Engineer (India) (Bengaluru (On-site)) score 65
+      https://www.ycombinator.com/companies/strac/jobs/owZm2hV-software-engineer-india?utm_source=syn_li
+  - IncubXperts — Software Engineer- AI (Pune Division (Hybrid)) score 63
+      https://incubxperts.zohorecruit.com/jobs/Careers/620458000021335079/Software-Engineer-AI?source=LinkedIn-Basic&embedsource=LinkedIn%2BLimited%2BListings
+  - TAC Security — Full Stack Engineer (Delhi, India (On-site)) score 63
+      https://www.linkedin.com/jobs/view/4491113840/
+  - Canibuild — AI-Native Product Engineer (Remote) (India (Remote)) score 62
+      https://www.linkedin.com/jobs/view/4498284025/
+  - Recrew AI — AI Engineer (Backend & AI Systems) (Delhi, India) score 61
+      https://talent.recrew.ai/careers/ai-engineer-backend-ai-systems-75ae30/apply/
+  - 30 Sundays — Software Engineer- Applied AI (Gurugram, Haryana, India) score 61
+      https://careers.30sundays.in/apply/software-engineer-applied-ai-o5iqs5
+  - Fujitsu — AI & Automation Solutions Developer (Noida) score 60
+      https://www.jobs.global.fujitsu.com/job/AI-&-Automation-Solutions-Developer/14579-en_US
+  - PFI Innovation Centre India — Actuarial Platform Engineer (Gurgaon (Hybrid)) score 58
+      https://pfiinnovation.talentrecruit.com/career-page/apply/U2FsdGVkX1%252b72HHwFZneYZPsYWCBjl2jhAI5FCSGeLo%253d?share=linkedin
+  - Deutsche Telekom Digital Labs — AI Engineer - II (Gurgaon, Haryana, India) score 58
+      https://dtdl.turbohire.co/job/publicjobs/Apqk1QbogxTVlv69EsCjlIe9yIthcS9qMJSjAKZ2iEgIVmZvkNAwf5hpmO%2Fqm_QE?so=li
+  - datavruti — Full Stack Developer - Kolkata & Hyderabad (WFO) (Kolkata (On-site)) score 58
+      https://www.linkedin.com/jobs/view/4500905627/
+  - Amazon — System Development Engineer, UTR Tech in Last Mile (Gurugram) score 57
+      https://www.amazon.jobs/jobs/10620359/system-development-engineer-utr-tech-in-last-mile?cmpid=SPLICX0248M&utm_source=linkedin.com&utm_campaign=cxro&utm_medium=social_media&utm_content=job_posting&ss=paid
+  - PFI Innovation Centre India — Senior Software Engineer, Backend and Platform (Gurugram (Hybrid)) score 57
+      https://pfiinnovation.talentrecruit.com/career-page/apply/U2FsdGVkX194rhB8V9NUNv5UEjgNBy5UtyWlu0lrR6A%253d?share=linkedin
+  - EY — DE - Cloud Native AI And Data Engineer - GCP - GDSN02 (Noida) score 56
+      https://careers.ey.com/ey/job/Kolkata-DE-Cloud-Native-AI-And-Data-Engineer-GCP-GDSN02-WB-700091/1435579933/?feedId=337401&utm_source=LinkedInJobPostings&utm_campaign=j2w_linkedin
+  - Uplers — Full Stack Django Developer (India (Remote)) score 55
+      https://platform.uplers.com/talent/all-opportunities/HR271126171909?source=Wk9JRytwQkY3a1dyY2daeWp3UEZyQT09&src=Auto-Linkedin
+  - Uplers — Software Developer (India (Remote)) score 55
+      https://platform.uplers.com/talent/all-opportunities/HR071226161748?source=K2VyS3d0eVhKVXB6cyszVGEybnVNZz09&src=Auto-Linkedin
+  - Siemens EDA (Siemens Digital Industries Software) — Software Engineer - Advanced (Noida (Hybrid)) score 55
+      https://jobs.siemens.com/externaljobs/JobDetail/532145?source=LinkedIn&sourceType=PREMIUM_POST_SITE
+  - Sydon AI — Forward Deployed AI Engineer Buildathon, Cohort 1 (unpaid training, no tuition) (India (Remote)) score 55
+      https://forms.gle/b2hE7q29wr4pBexx7
+  - Siemens EDA (Siemens Digital Industries Software) — Software Engineer Associate (Noida (Hybrid)) score 55
+      https://jobs.siemens.com/externaljobs/JobDetail/532381?source=LinkedIn&sourceType=PREMIUM_POST_SITE
+  - Cadence — Software Engineer II (Noida) score 55
+      https://cadence.wd1.myworkdayjobs.com/External_Careers/job/NOIDA/Software-Engineer-II_R56033?source=LinkedIn
+  - BlackRock — Python Developer & Enterprise Reporting (Snowflake/Power BI/SQL), BlackRock Global Markets, Associate (Gurgaon) score 55
+      https://careers.blackrock.com/job/-/-/45831/103520748448?source=LinkedIn
+  - Whipl — Software Engineer (India (Remote)) score 55
+      https://workafy.com/job/software-engineer-1156?utm_source=linkedin&utm_medium=jobs&utm_campaign=whipl_jobs_test&utm_content=software_engineer
+  - Value at Void™ — Full Stack AI Developer (India (Remote)) score 55
+      https://forms.gle/HbPs7wtTuYmMAHZx6
+  - JobSPhere — Junior Machine Learning Engineer (India (Remote)) score 55
+      https://forms.gle/Qd9VhVDKvhT17Lah9
+  - HighLevel — Software Development Engineer II (Fullstack) - Contacts (India (Remote)) score 55
+      https://jobs.lever.co/gohighlevel/254ef24c-ff4b-42c9-8b43-603e55e650a3/apply?source=LinkedIn
+  - HighLevel — Full Stack Builder (Team of One) (India (Remote)) score 55
+      https://jobs.lever.co/gohighlevel/ce928065-f2cf-4412-a5e7-32677e6f4e4b/apply?source=LinkedIn
+  - EVS, Inc. — AI Solutions Engineer (India (Remote)) score 55
+      https://evs.wd108.myworkdayjobs.com/evsengineeringcareers/job/India-Remote/AI-Solutions-Engineer_JR1285?source=LinkedIn
+  - Seventh Contact Hiring Solutions — Full Stack Developer (Python/Django + React/Next.js) with 4-6yrs of exp for US Based Co- Fully Remote Working (India (Remote)) score 55
+      https://www.linkedin.com/jobs/view/4500023791/
+  - Digile — AI Engineer (India (Remote)) score 55
+      https://www.linkedin.com/jobs/view/4475230966/
+  - Trigent Software - Professional Services — Python Developer (Bengaluru (Hybrid)) score 55
+      https://www.linkedin.com/jobs/view/4501776662/
+  - Accenture in India — LLM Full Stack Engineer (Mumbai Metropolitan Region) score 55
+      https://www.linkedin.com/jobs/view/4501052801/
+  - CSG — Software Dev Engr II (India (Remote)) score 55
+      https://www.linkedin.com/jobs/view/4499350227/
+  - Gilead Sciences — Full Stack AI Engineer (Bengaluru) score 54
+      https://gilead.wd1.myworkdayjobs.com/gileadcareers/job/India---Bengaluru/Full-Stack-AI-Engineer_R0056851?sid=132
+  - Digitals AI — Generative AI Engineer - Freshers 2026/27 (Computer Science or AI Only) (Hyderabad (Hybrid)) score 54
+      https://www.linkedin.com/jobs/view/4495572401/
+  - Snapmint — Backend SDE II (Gurugram (On-site)) score 54
+      https://www.linkedin.com/jobs/view/4498144104/
+  - SureBright — Software Engineer, Founder’s Office (Delhi (On-site)) score 54
+      https://www.linkedin.com/jobs/view/4490178179/
+  - Uplers — AI Engineer (Bengaluru) score 53
+      https://www.linkedin.com/jobs/view/4500618093/
+  - Sutra.AI — AI Engineer (Greater Delhi Area) score 53
+      https://www.linkedin.com/jobs/view/4476844140/
+  - Hollister Incorporated — Developer II - Application Engineer (Gurugram) score 52
+      https://jobs.hollister.com/Hollister/job/Gurugram-Developer-II-Application-Engineer-HR-122002/1456296800/?utm_source=LINKEDIN&utm_medium=referrer
+  - VeStaff — Artificial Intelligence Engineer (India (Remote)) score 52
+      https://vestaff.com/candidatejobs?type=remote&title=AI%20Engineer&jobid=6b0d2fee01a112d66ae50e58
+  - Metric Tree Labs — Founding AI Engineer-AI Agents (India (Remote)) score 51
+      https://www.linkedin.com/jobs/view/4499897384/
+  - Lights Out — Junior Software Development Engineer (SDE) (Gurugram (On-site)) score 50
+      https://www.linkedin.com/jobs/view/4500128547/
+  - Novafy — Senior Software Developer –  100% Remote (India (Remote)) score 49
+      https://www.linkedin.com/jobs/view/4501722059/
+  - Accenture services Pvt Ltd — AI Native Software Engineer (Gurugram) score 49
+      https://www.accenture.com/in-en/careers/jobdetails?id=ATCI-5440327-S1980152_en&title=AI+Native+Software+Engineer
+  - NAV India — Full Stack Engineer (Jaipur (On-site)) score 49
+      https://www.linkedin.com/jobs/view/4489726698/
+  - Crossing Hurdles — Lean 4 Developer | Remote (India (Remote)) score 49
+      https://www.linkedin.com/jobs/view/4496889007/
+  - Atlys — Backend Engineer AI (New Delhi, Delhi, India) score 49
+      https://www.linkedin.com/jobs/view/4497396681/
+  - GIGAFORCE — Gigaforce - AI Engineer - GenAI (Noida, Uttar Pradesh, India) score 48
+      https://www.linkedin.com/jobs/view/4497247671/
+  - Innodata India Private Limited — Senior Full Stack Developer (AI Agents) (India (Remote)) score 47
+      https://www.linkedin.com/jobs/view/4497422888/
+  - Forage AI — Web Crawling Engineer (India (Remote)) score 46
+      https://www.linkedin.com/jobs/view/4500662742/
+  - JobSPhere — MEAN Stack Developer (India (Remote)) score 46
+      https://www.linkedin.com/jobs/view/4501782254/
+  - JobSPhere — MERN Stack Developer (India (Remote)) score 46
+      https://www.linkedin.com/jobs/view/4500917352/
+  - EliteRecruitments — Python AI Developer (Gurugram, Haryana, India) score 46
+      https://www.linkedin.com/jobs/view/4495165901/
+  - TalentConnect — Full Stack Developer (India (Remote)) score 46
+      https://forms.gle/45eJVrUGiMEan2TN8
+  - Versatile Club Employer of Record — Agentic AI Developer (Bengaluru (Hybrid)) score 45
+      https://www.linkedin.com/jobs/view/4499313691/
+  - TechKareer — Senior Full Stack Engineer (Backend) (India (Remote)) score 44
+      https://www.linkedin.com/jobs/view/4495328789/
+  - Keen & Able Computers Pvt Ltd — Full Stack Engineer (Noida (On-site)) score 44
+      https://www.linkedin.com/jobs/view/4498398521/
+  - Egnyte — Senior Software Engineer - Backend (India (Remote)) score 43
+      https://www.linkedin.com/jobs/view/4492940412/
+  - HighLevel — Sr.SDE - Workflow AI (India (Remote)) score 43
+      https://www.linkedin.com/jobs/view/4434549662/
+  - Talent to Job — Junior AI Engineer (India (Remote)) score 43
+      https://forms.gle/H22zFhUka8QVbNDw6
+  - RemotoHire — Senior Generative AI Engineer – Agentic AI & RAG (Noida (Hybrid)) score 42
+      https://www.linkedin.com/jobs/view/4499542086/
+  - United Airlines — Associate Full Stack Developer (Gurugram, Haryana, India) score 41
+      https://www.linkedin.com/jobs/view/4499847110/
+  - The LHR Group — Artificial Intelligence Engineer (Bengaluru (On-site)) score 41
+      https://www.linkedin.com/jobs/view/4499832279/
+  - FDE Times — Applied AI Engineer (Delhi, India) score 39
+      https://fdetimes.net/en/jobs/openai-bf036b23-cd23-46d0-a02f-4b1483f4698a/
+  - Archer — Data Engineer (Python Frameworks, 2-4 yrs) (Gurugram (Hybrid)) score 39
+      https://hackajob.com/job/afd22014-a4a6-11f1-a7b8-0a05e249917d-data-engineer-python-frameworks-2-4-yrs?utm_source=LinkedIn&utm_medium=JobAds&utm_term=Triage&utm_campaign=accenture-data-engineer-python-frameworks-2-4-yrs&job_name=data-engineer-python-frameworks-2-4-yrs&company=accenture&workplace_type=hybrid&city=gurugram&country=india
+  - Dcluttr — Backend Developer (Gurugram (On-site)) score 38
+      https://docs.google.com/forms/d/e/1FAIpQLScMsVCHNKRL9HIbE2Z_U9SXrf9gXbSpU5svR0rHz6dy6kZ8mg/viewform?usp=sharing&ouid=104229905161478966377
+  - Siemens EDA (Siemens Digital Industries Software) — Software Engineer (Noida (Hybrid)) score 37
+      https://jobs.siemens.com/externaljobs/JobDetail/529345?source=LinkedIn&sourceType=PREMIUM_POST_SITE
+  - IBM — Application Developer-Cloud Integration (Delhi, Delhi, India) score 37
+      https://ibmglobal.avature.net/en_US/careers/JobDetail?jobId=142581&source=SN_LinkedIn
+  - Alight Solutions — IND IT Software Engineer II (Noida) score 37
+      https://careers.alight.com/us/en/job/ALIGUSR37592EXTERNALENUS
+  - Smart Energy Water — Product Engineer (Noida (On-site)) score 34
+      https://www.linkedin.com/jobs/view/4499334664/
+  - Amazon — Software Development Engineer II, Amazon Now (Tez) (Gurugram) score 33
+      https://www.amazon.jobs/jobs/10603987/software-development-engineer-ii-amazon-now-tez?cmpid=SPLICX0248M&utm_source=linkedin.com&utm_campaign=cxro&utm_medium=social_media&utm_content=job_posting&ss=paid
+  - Hudle — SDE-1 (Delhi, India) score 29
+      https://hsquare.keka.com/careers/jobdetails/173208
+
+  [naukri]
+  - Oracle — AI Engineer - Hyderabad (Hybrid - Hyderabad) score 82
+      https://www.naukri.com/job-listings-111226012452
+  - JioHotstar — Software Development Engineer II, Fullstack - GenAI (Bengaluru) score 79
+      https://www.naukri.com/job-listings-091226501194
+  - Itron — Software Engineer (Bengaluru) score 78
+      https://www.naukri.com/job-listings-251126505738
+  - Infor — Software Engineer (Hyderabad) score 77
+      https://www.naukri.com/job-listings-071226504081
+  - Hajana Technologies — AI Engineer - Gen AI & Agentic Systems (Bengaluru) score 75
+      https://www.naukri.com/job-listings-101226504529
+  - CorroHealth — AI - Engineer-1 (Noida) score 74
+      https://www.naukri.com/job-listings-111226501031
+  - Kerdos Infrasoft — AI Agent Engineer (Bengaluru) score 73
+      https://www.naukri.com/job-listings-101226504646
+  - Hybrowlabs Technologies — Gen AI Developer (Pune) score 71
+      https://www.naukri.com/job-listings-071226507977
+  - E2E Networks — AI Engineer (New Delhi) score 70
+      https://www.naukri.com/job-listings-111226502564
+  - CGI — Specialist Software Engineer - Agentic AI (Bengaluru) score 70
+      https://www.naukri.com/job-listings-071226503850
+  - Optum — AI or ML Engineer (Hyderabad) score 69
+      https://www.naukri.com/job-listings-111226926552
+  - Apple — Fullstack Engineer - ETS (Hyderabad) score 69
+      https://www.naukri.com/job-listings-181126504125
+  - Clarity Technologies — AI Engineer (Hyderabad) score 68
+      https://www.naukri.com/job-listings-101226501479
+  - Eli Lilly And Company — AI & Agentic Software Engineer (Hyderabad) score 67
+      https://www.naukri.com/job-listings-091226502745
+  - Bradford Consultants — Full Stack AI First Engineer (Hybrid - Bengaluru) score 66
+      https://www.naukri.com/job-listings-021226054153
+  - PayU — Software Engineer (Bengaluru) score 66
+      https://www.naukri.com/job-listings-091226500571
+  - Canonical — Software Engineer - App Stores (Remote) score 65
+      https://www.naukri.com/job-listings-111226504134
+  - Ericsson — Agentic Backend Engineer - Closed-Loop Auto (Noida, Kolkata, Pune) score 65
+      https://www.naukri.com/job-listings-091226502246
+  - Powerschool India — Software Engineer 1 (Bengaluru) score 64
+      https://www.naukri.com/job-listings-081226504400
+  - BT Group — Walk-in || Python Developer (Django & JavaScript) (Hybrid - Bengaluru) score 64
+      https://www.naukri.com/job-listings-111226016972
+  - 5C Network — Full Stack Engineer For Enterprise Products (Bengaluru) score 64
+      https://www.naukri.com/job-listings-091226502611
+  - PeopleStrong — Software Developer Level 1 (Gurugram) score 63
+      https://www.naukri.com/job-listings-031226501624
+  - Gappeo Ai — AI / ML Developer (Remote) score 63
+      https://www.naukri.com/job-listings-091226500635
+  - Ericsson — LLM Dataset and Post-Training Engr (Gurugram) score 61
+      https://www.naukri.com/job-listings-111226503247
+  - Lepton Software Export & Research — SDE-2 (FRONTEND) (SOFTWARE DEVELOPMENT ENGINEER) (Gurugram) score 60
+      https://www.naukri.com/job-listings-071226505926
+  - Enlog — Full-stack / web professional (Gurugram, Hyderabad, Bengaluru, Pune) score 60
+      https://www.naukri.com/job-listings-111226501940
+  - Ivanti — Software Engineer - Frontend (Hyderabad) score 59
+      https://www.naukri.com/job-listings-111226503953
+  - IBM — Software Developer - Confluent (Bengaluru) score 59
+      https://www.naukri.com/job-listings-101226916126
+  - Clarity Technologies — Agentic AI Engineer (Hyderabad) score 59
+      https://www.naukri.com/job-listings-101226502759
+  - Storilabs System — AI / ML Engineer (Bengaluru) score 58
+      https://www.naukri.com/job-listings-111226500249
+  - Blue Yonder — Software Engineer- ReactJS, Redux & Flux (Hyderabad) score 58
+      https://www.naukri.com/job-listings-101226503261
+  - The Glove — AWS Cloud Full Stack Developer (Bengaluru) score 58
+      https://www.naukri.com/job-listings-011226024623
+  - DHL Supply Chain — AI Engineer (Chennai) score 57
+      https://www.naukri.com/job-listings-071226507028
+  - Aspire Talent Innovations — ML Engineer - ML Must with AI (Hyderabad) score 57
+      https://www.naukri.com/job-listings-101226011757
+  - Filuet — Machine Learning Engineer (Hybrid - Bengaluru) score 57
+      https://www.naukri.com/job-listings-101226027927
+  - Capgemini — Associate Machine Learning Engineer (Hyderabad) score 57
+      https://www.naukri.com/job-listings-101226917215
+  - Cryptomize — Artificial Intelligence Developer (New Delhi) score 56
+      https://www.naukri.com/job-listings-071226505988
+  - Inventia Healthcare — AI Developer (Mumbai (All Areas)) score 56
+      https://www.naukri.com/job-listings-071226004797
+  - Nibble Software Technologies — Backend Developer (New Delhi) score 55
+      https://www.naukri.com/job-listings-031226503039
+  - C4scale — Backend Engineer - B2B SaaS Platform (Chennai) score 55
+      https://www.naukri.com/job-listings-071226503130
+  - Sassy Infotech — AI Engineer, Agentic Systems (Surat) score 55
+      https://www.naukri.com/job-listings-071226505884
+  - Anaxee Digital Runners — Agentic AI Engineer (Indore) score 55
+      https://www.naukri.com/job-listings-071226500063
+  - Zynapte Technologies — AI Systems & Agentic Workflows Engineer (Kolkata) score 55
+      https://www.naukri.com/job-listings-111226500952
+  - KW Homes — AI Product Engineer (Noida(Sector 63)) score 55
+      https://www.naukri.com/job-listings-121226014992
+  - Devnagri — AI Engineer (Noida) score 54
+      https://www.naukri.com/job-listings-111226500248
+  - Invesco — Adv. Engineer II, Digital Dist & Ent Eng (Hyderabad) score 54
+      https://www.naukri.com/job-listings-111226926862
+  - Optum — Software Engineer with .Net, React, Azure and AI (Bengaluru) score 54
+      https://www.naukri.com/job-listings-111226926511
+  - Clarity Technologies — AI-Native Full-Stack Engineer (Hyderabad) score 53
+      https://www.naukri.com/job-listings-101226502757
+  - IBU Consulting — AI / ML Engineer (Bengaluru) score 53
+      https://www.naukri.com/job-listings-091226500576
+  - Sii Polska — MLOps / LLMOps Engineer - Internal IT (f/m/x) (Remote) score 52
+      https://www.naukri.com/job-listings-041226504420
+  - IBM — Software Developer (Bengaluru) score 52
+      https://www.naukri.com/job-listings-071226916077
+  - KIT Labs — AI / ML Engineer (Chandigarh) score 51
+      https://www.naukri.com/job-listings-101226504384
+  - Admirerx — AI & Full Stack Development Specialist (Remote) score 51
+      https://www.naukri.com/job-listings-111226503831
+  - Firstprinciple Appsforbharat — Software Development Engineer 2 (Bengaluru(HSR Layout)) score 50
+      https://www.naukri.com/job-listings-101226018159
+  - Paisaexpo Fintech — Software Developer (Noida) score 50
+      https://www.naukri.com/job-listings-101226504636
+  - Hewlett Packard Enterprise  — Software Engineer (Bengaluru) score 50
+      https://www.naukri.com/job-listings-111226502287
+  - Ericsson — DevOps - MLOps - Release Engineer (Gurugram) score 49
+      https://www.naukri.com/job-listings-111226503214
+  - Embitel Technologies — AI Developer -Computer Vision (Hybrid - Bengaluru) score 49
+      https://www.naukri.com/job-listings-011226029244
+  - eSecForte — AI Security Engineer (Gurugram) score 49
+      https://www.naukri.com/job-listings-081226504426
+  - Onzestt Services — Java Full Stack Developer (Bengaluru, Ahmedabad, Chennai) score 48
+      https://www.naukri.com/job-listings-121226009568
+  - Elfonze Technologies — AI/ML & Data Scientist/ Engineer (Bengaluru) score 48
+      https://www.naukri.com/job-listings-101226504510
+  - Universal Ai University — Ai Engineer (Mumbai) score 48
+      https://www.naukri.com/job-listings-071226503007
+  - Barclays — Software Engineer - AI (Pune) score 48
+      https://www.naukri.com/job-listings-071226502728
+  - Ericsson — Sr LLM Training and Post-Training Engr (Noida) score 48
+      https://www.naukri.com/job-listings-101226500437
+  - Data Sos Technologies — AI Engineer (GenAI / Agentic AI / LLM) (Ahmedabad) score 47
+      https://www.naukri.com/job-listings-101226504783
+  - CGI — Java FS Developer (Bengaluru) score 47
+      https://www.naukri.com/job-listings-071226503911
+  - Enlighten Schola — Full Stack Developer (MERN + React Native) (Surat) score 47
+      https://www.naukri.com/job-listings-071226502527
+  - Marvels — Product Software Engineer II (Bengaluru) score 47
+      https://www.naukri.com/job-listings-111226502148
+  - Opentext — Software Developer (Hyderabad) score 46
+      https://www.naukri.com/job-listings-111226926582
+  - EY — Data Engineer with Python (Bengaluru, Mumbai (All Areas)) score 46
+      https://www.naukri.com/job-listings-011226008866
+  - Yocreativ — Web Developer ( Full Stack ) (Gurugram) score 46
+      https://www.naukri.com/job-listings-021226502401
+  - Analytic Minds — Remote | Work From Home | Hybrid - Software Developer - 100+ Vacancies (Hybrid - Delhi / NCR) score 45
+      https://www.naukri.com/job-listings-071226031255
+  - Synnex Business Media — Web Developer (Thane) score 44
+      https://www.naukri.com/job-listings-101226502356
+  - GreyOrange — Engineer – Validation Team: (Gurugram) score 43
+      https://www.naukri.com/job-listings-101226030597
+  - National Institute for Smart Government (NISG) — Senior Research Engineer Theory &Mathematical Proofs of PQC Algorithms (Delhi / NCR) score 43
+      https://www.naukri.com/job-listings-260225015047
+  - Digitalboosts — Backend Developer (Noida) score 43
+      https://www.naukri.com/job-listings-081226500660
+  - Techneeds Vnm India Llp — Software Developer (Noida) score 43
+      https://www.naukri.com/job-listings-121226009454
+  - 4techbugs Technologies — Free Lancer Developer (New Delhi) score 42
+      https://www.naukri.com/job-listings-111226501477
+  - Embitel Technologies — Data Engineer (Bengaluru) score 42
+      https://www.naukri.com/job-listings-101226502902
+  - Intellosync — Founding Engineer Full Stack (Gurugram) score 42
+      https://www.naukri.com/job-listings-011226501097
+  - Capco — Data Engineer with Databricks (Gurugram) score 41
+      https://www.naukri.com/job-listings-101226500308
+  - 4techbugs Technologies — Programmer (.NET) (New Delhi) score 41
+      https://www.naukri.com/job-listings-111226501480
+  - Talentonlease — Urgent Hiring For AWS Data Engineer (Remote) score 41
+      https://www.naukri.com/job-listings-071226025458
+  - Simplicity First — Software Engineer I (Pune) score 41
+      https://www.naukri.com/job-listings-081226503585
+  - Birlasoft — Sr Engineer-Cloud & Infra Engg (Noida) score 41
+      https://www.naukri.com/job-listings-111226501229
+  - Deepsurge Ai Tech — Generative AI Developer (Bhubaneswar) score 40
+      https://www.naukri.com/job-listings-071226500020
+  - Globalfoundries — AI/ML Compiler & Runtime Software Engineer (Bengaluru) score 40
+      https://www.naukri.com/job-listings-091226502775
+  - Metlife — Associate Software / Platform Engineer I (Hyderabad) score 40
+      https://www.naukri.com/job-listings-031226500659
+  - Dataflow — React Native Developer (Hybrid - Bengaluru(Bellandur)) score 40
+      https://www.naukri.com/job-listings-121226008686
+  - Innovator Techline — web developer (New Delhi) score 40
+      https://www.naukri.com/job-listings-111226501462
+  - Infosys — Java Fullstack (React) Engineer (Hyderabad) score 39
+      https://www.naukri.com/job-listings-081026947318
+  - Mukul Consultants — Web developers-PHP/ Full stack/ Word press/ CMS Part time /Freelancer (Remote) score 39
+      https://www.naukri.com/job-listings-290923007923
+  - Colt Data Centre Services — Engineer, Application Development (Java Full stack) (Gurugram) score 39
+      https://www.naukri.com/job-listings-071226508069
+  - Paytm — Data Engineer (Bengaluru) score 38
+      https://www.naukri.com/job-listings-111226019339
+  - Hollister Medical India — Developer I - Integrations (Gurugram) score 38
+      https://www.naukri.com/job-listings-101226503142
+  - Echt Tech Services — Software Engineer Professional (Noida) score 37
+      https://www.naukri.com/job-listings-071226503998
+  - Visa Consolidated Support Services India — Data platform Engineer- Java, Scala ,Hadoop,Hive,Spark,Trino (Bengaluru) score 37
+      https://www.naukri.com/job-listings-111226911398
+  - Colt Data Centre Services — Software Engineer (Gurugram, Bengaluru) score 37
+      https://www.naukri.com/job-listings-101226504396
+  - BT Group — Walk-in || Java Developer (Hybrid - Bengaluru) score 36
+      https://www.naukri.com/job-listings-111226016475
+  - WIN Home Inspection — Senior Data Engineer (New Delhi) score 36
+      https://www.naukri.com/job-listings-111226500944
+  - BL Consultants — Data Engineer (Remote) score 34
+      https://www.naukri.com/job-listings-101226022468
+  - Infosys — Amazon connect Engineer (Bengaluru) score 34
+      https://www.naukri.com/job-listings-081226906518
+  - Global Payments — Software Developer (Hybrid - Pune) score 33
+      https://www.naukri.com/job-listings-101226040376
+  - Datamatics — Java Developer (Bengaluru) score 33
+      https://www.naukri.com/job-listings-111226029904
+  - Suzuki Digital — Postgresql Database Developer (Hybrid - Gurugram) score 32
+      https://www.naukri.com/job-listings-071226016403
+  - F&F Consulting Services — Front End Developer (Delhi / NCR) score 32
+      https://www.naukri.com/job-listings-101226935474
+  - Cozentus Technologies — Java Full Stack Developer (Bhubaneswar) score 31
+      https://www.naukri.com/job-listings-091226008291
+  - Versa Controls — Blockchain Full Stack Developer (Pune) score 31
+      https://www.naukri.com/job-listings-081226501903
+  - ISS Softtech — Junior Developer  For Hyd/Chennai/Delhi/ Bangalore-Immediate Joiner (Hybrid - Hyderabad, Delhi / NCR, Chennai) score 31
+      https://www.naukri.com/job-listings-171126033121
+  - Ericsson — Technical Solution Engineer (Noida) score 31
+      https://www.naukri.com/job-listings-101226502190
+  - Pricelabs — Infrastructure Engineer (Linux / SRE) (Remote) score 31
+      https://www.naukri.com/job-listings-101226504218
+  - Select Source International — L1 Data Engineer (New Delhi, Gurugram, Noida) score 30
+      https://www.naukri.com/job-listings-101226021161
+  - Atqor — Data Engineer (Ahmedabad) score 30
+      https://www.naukri.com/job-listings-101226039346
+  - TP — DevOps Engineer (Gurugram) score 28
+      https://www.naukri.com/job-listings-091226945477
+  - Capgemini — NOC Engineer (Gurugram) score 28
+      https://www.naukri.com/job-listings-111226929753
+  - Q3 technologies — Jr. Software Engineer (Gurugram) score 28
+      https://www.naukri.com/job-listings-111226926406
+  - Niit Learning Systems — Articulate Storyline Developer- Gurgaon (Gurugram) score 28
+      https://www.naukri.com/job-listings-121226014743
+  - Ericsson — RTPM RAN Performance Engineer (Noida) score 27
+      https://www.naukri.com/job-listings-101226503706
+  - GreyOrange — Engineer - Software Development (Gurugram) score 27
+      https://www.naukri.com/job-listings-041226031325
+  - Innovator Techline — HTML Developer (New Delhi) score 27
+      https://www.naukri.com/job-listings-111226500647
+  - Growify Digital — Shopify Website Developer (New Delhi) score 26
+      https://www.naukri.com/job-listings-111226501490
+  - Intel — Intel Foundry Logic Technology Development Yield Engineer (Bengaluru) score 26
+      https://www.naukri.com/job-listings-111226916737
+  - Ericsson — Assistant/Associate Engineer- Fixedline (Noida) score 26
+      https://www.naukri.com/job-listings-111226502114
+  - E Solutions — Angular Developer (Hybrid - Noida, Greater Noida) score 25
+      https://www.naukri.com/job-listings-111226021883
+  - Q3 technologies — .NET Developer (Gurugram) score 25
+      https://www.naukri.com/job-listings-111226926256
+  - ASP Aerotech — Fixed Wing Drone Engineer and Pilot (Greater Noida(Ecotech 3)) score 24
+      https://www.naukri.com/job-listings-131226004083
+  - 4techbugs Technologies — Programmer (Java) (New Delhi) score 24
+      https://www.naukri.com/job-listings-111226501482
+  - Head Hunters — Data Engineer - AI (Ahmedabad) score 23
+      https://www.naukri.com/job-listings-031126022847
+  - Trinity Touch — Engineer (New Delhi) score 23
+      https://www.naukri.com/job-listings-111226502302
+  - Aeroshul Technologies — Propulsion Engineer - UAV Systems (Gurugram) score 19
+      https://www.naukri.com/job-listings-071226004232
+  - Creative Indians — Process  Engineer - For an MNC in Noida( Full time B. Tech must) (Noida) score 17
+      https://www.naukri.com/job-listings-160726014009
+
+  [recruitee]
+  - ClanX — Backend Engineer (NodeJS/TypeScript/Python) - Bengaluru (Bengaluru, Karnātaka, India) score 45
+      https://jobs.clanx.ai/o/backend-engineer-nodejstypescriptpython-bengaluru/c/new
+  - ClanX — Senior AI Engineer (Founding Team) - Gurugram (Gurgaon (Gurugram), Haryāna, India) score 30
+      https://jobs.clanx.ai/o/senior-ai-engineer-founding-team-gurugram/c/new
+
+  [zoho]
+  - Spectral Consultants — Full Stack Developer (Gurugram / Noida, India) score 52
+      https://spectral.zohorecruit.com/jobs/Careers/480398000024508462

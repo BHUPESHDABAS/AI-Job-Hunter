@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Runs the job pipeline at 08:00, 13:00 and 19:00 (if the Mac is asleep, it runs on wake).
+     Three runs/day let the LinkedIn search rotation cover all searches daily.
+     Install:   cp scripts/com.jobhunter.daily.plist ~/Library/LaunchAgents/ && launchctl load ~/Library/LaunchAgents/com.jobhunter.daily.plist
+     Uninstall: launchctl unload ~/Library/LaunchAgents/com.jobhunter.daily.plist && rm ~/Library/LaunchAgents/com.jobhunter.daily.plist -->
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>com.jobhunter.daily</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/zsh</string>
+    <string>/Users/bhupeshdabas/backend-handler/scripts/run_daily.sh</string>
+  </array>
+  <key>StartCalendarInterval</key>
+  <array>
+    <dict><key>Hour</key><integer>8</integer><key>Minute</key><integer>0</integer></dict>
+    <dict><key>Hour</key><integer>13</integer><key>Minute</key><integer>0</integer></dict>
+    <dict><key>Hour</key><integer>19</integer><key>Minute</key><integer>0</integer></dict>
+  </array>
+  <key>StandardErrorPath</key><string>/Users/bhupeshdabas/backend-handler/data/launchd.err</string>
+</dict>
+</plist>

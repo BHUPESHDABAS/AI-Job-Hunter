@@ -1,0 +1,212 @@
+# Curated target companies.
+# tier: 1 = listed / MNC-GCC / profitable large   2 = well-funded late-stage / established mid-size   3 = early / small / at-risk
+# type: mnc | product | services | consulting | hft
+# Optional ATS hints (otherwise `python -m jobhunter discover` probes for them):
+#   greenhouse: <slug>   lever: <slug>   ashby: <slug>   smartrecruiters: <slug>
+#   workday: "<tenant>.wdN.myworkdayjobs.com/<site>"
+#   slugs: [extra slug guesses]      aliases: [other names used on LinkedIn]
+# Tiers are a starting point — adjust anything you disagree with.
+
+companies:
+  # ---------- MNC / GCC tech centres with NCR engineering ----------
+  - {name: Adobe, tier: 1, type: mnc, workday: "adobe.wd5.myworkdayjobs.com/external_experienced"}
+  - {name: Microsoft, tier: 1, type: mnc}
+  - {name: Google, tier: 1, type: mnc}
+  - {name: Amazon, tier: 1, type: mnc}
+  - {name: Samsung, tier: 1, type: mnc, aliases: [Samsung R&D Institute India, Samsung Electronics, Samsung Research]}
+  - {name: Qualcomm, tier: 1, type: mnc}
+  - {name: Cadence Design Systems, tier: 1, type: mnc, aliases: [Cadence]}
+  - {name: Synopsys, tier: 1, type: mnc}
+  - {name: NXP Semiconductors, tier: 1, type: mnc, aliases: [NXP]}
+  - {name: Arm, tier: 1, type: mnc}
+  - {name: MediaTek, tier: 1, type: mnc}
+  - {name: Oracle, tier: 1, type: mnc}
+  - {name: Salesforce, tier: 1, type: mnc, workday: "salesforce.wd12.myworkdayjobs.com/External_Career_Site"}
+  - {name: American Express, tier: 1, type: mnc, aliases: [AmEx]}
+  - {name: Mastercard, tier: 1, type: mnc}
+  - {name: Expedia Group, tier: 1, type: mnc, aliases: [Expedia]}
+  - {name: Agoda, tier: 1, type: mnc}
+  - {name: Airbnb, tier: 1, type: mnc, greenhouse: airbnb}
+  - {name: Uber, tier: 1, type: mnc}
+  - {name: Cvent, tier: 1, type: mnc}
+  - {name: Sprinklr, tier: 1, type: mnc}
+  - {name: Ciena, tier: 1, type: mnc, workday: "ciena.wd5.myworkdayjobs.com/Careers"}
+  - {name: Clearwater Analytics, tier: 1, type: mnc}
+  - {name: Zinnia, tier: 2, type: mnc}
+  - {name: Optum, tier: 1, type: mnc, aliases: [UnitedHealth Group, Optum Global Solutions]}
+  - {name: Gartner, tier: 1, type: mnc}
+  - {name: S&P Global, tier: 1, type: mnc, workday: "spgi.wd5.myworkdayjobs.com/SPGI_Careers"}
+  - {name: Moody's, tier: 1, type: mnc, aliases: [Moodys, Moody's Corporation]}
+  - {name: BlackRock, tier: 1, type: mnc}
+  - {name: Fidelity International, tier: 1, type: mnc}
+  - {name: Ameriprise Financial, tier: 1, type: mnc}
+  - {name: Barclays, tier: 1, type: mnc}
+  - {name: NatWest Group, tier: 1, type: mnc, aliases: [NatWest]}
+  - {name: Ericsson, tier: 1, type: mnc}
+  - {name: Nokia, tier: 1, type: mnc}
+  - {name: Keysight Technologies, tier: 1, type: mnc, aliases: [Keysight]}
+  - {name: Siemens, tier: 1, type: mnc}
+  - {name: Pitney Bowes, tier: 1, type: mnc}
+  - {name: IBM, tier: 1, type: mnc}
+  - {name: Fiserv, tier: 1, type: mnc}
+  - {name: ZS Associates, tier: 1, type: consulting, aliases: [ZS]}
+  - {name: McKinsey & Company, tier: 1, type: consulting, aliases: [McKinsey]}
+  - {name: Boston Consulting Group, tier: 1, type: consulting, aliases: [BCG, BCG X]}
+  - {name: Bain & Company, tier: 1, type: consulting, aliases: [Bain]}
+  - {name: EY, tier: 1, type: consulting, aliases: [Ernst & Young, EY GDS]}
+  - {name: Deloitte, tier: 1, type: consulting, aliases: [Deloitte USI]}
+  - {name: Tower Research Capital, tier: 1, type: hft}
+  - {name: Graviton Research Capital, tier: 1, type: hft}
+  - {name: Quadeye, tier: 1, type: hft}
+
+  # ---------- Indian product companies — NCR (listed / profitable / large) ----------
+  - {name: Eternal, tier: 1, type: product, aliases: [Zomato, Blinkit, District]}
+  - {name: Paytm, tier: 1, type: product, aliases: [One97 Communications, Paytm Money, Paytm Payments Bank]}
+  - {name: PB Fintech, tier: 1, type: product, aliases: [Policybazaar, PolicyBazaar.com, Paisabazaar]}
+  - {name: MakeMyTrip, tier: 1, type: product, aliases: [MakeMyTrip (MMT), Goibibo]}
+  - {name: Info Edge, tier: 1, type: product, aliases: [Naukri.com, InfoEdge, 99acres, Jeevansathi, Shiksha]}
+  - {name: IndiaMART, tier: 1, type: product, aliases: [IndiaMART InterMESH]}
+  - {name: Delhivery, tier: 1, type: product}
+  - {name: Urban Company, tier: 1, type: product}
+  - {name: Lenskart, tier: 1, type: product, aliases: [Lenskart.com]}
+  - {name: PhysicsWallah, tier: 1, type: product, aliases: [Physics Wallah, PW]}
+  - {name: MobiKwik, tier: 1, type: product, aliases: [One MobiKwik Systems]}
+  - {name: Pine Labs, tier: 1, type: product}
+  - {name: Ixigo, tier: 1, type: product, aliases: [Le Travenues Technology, ixigo]}
+  - {name: Yatra, tier: 1, type: product, aliases: [Yatra Online, Yatra.com]}
+  - {name: Honasa Consumer, tier: 1, type: product, aliases: [Mamaearth]}
+  - {name: Times Internet, tier: 1, type: product}
+  - {name: Jubilant FoodWorks, tier: 1, type: product}
+  - {name: Airtel, tier: 1, type: product, aliases: [Bharti Airtel, Airtel Digital, Airtel Payments Bank, Airtel Business]}
+  - {name: Tata 1mg, tier: 1, type: product, aliases: [1mg]}
+  - {name: PayU, tier: 1, type: product, aliases: [PayU India, PayU Payments]}
+  - {name: RateGain, tier: 1, type: product, aliases: [RateGain Travel Technologies]}
+  - {name: MapmyIndia, tier: 1, type: product, aliases: [CE Info Systems, Mappls]}
+  - {name: Nucleus Software, tier: 1, type: product}
+  - {name: Fractal Analytics, tier: 1, type: product, aliases: [Fractal]}
+  - {name: EXL, tier: 1, type: services, aliases: [EXL Service, ExlService]}
+  - {name: Wingify, tier: 2, type: product, aliases: [VWO]}
+  - {name: Innovaccer, tier: 2, type: product}
+  - {name: Cars24, tier: 2, type: product, aliases: [CARS24]}
+  - {name: Spinny, tier: 2, type: product}
+  - {name: OYO, tier: 2, type: product, aliases: [OYO Rooms, PRISM, Oravel Stays]}
+  - {name: Pristyn Care, tier: 2, type: product}
+  - {name: CarDekho, tier: 2, type: product, aliases: [CarDekho Group, GirnarSoft]}
+  - {name: Shiprocket, tier: 2, type: product}
+  - {name: BharatPe, tier: 2, type: product}
+  - {name: OfBusiness, tier: 2, type: product, aliases: [OFB Tech]}
+  - {name: Moglix, tier: 2, type: product}
+  - {name: Square Yards, tier: 2, type: product}
+  - {name: REA India, tier: 2, type: product, aliases: [Housing.com, PropTiger]}
+  - {name: InShorts, tier: 2, type: product, aliases: [Inshorts, Public app]}
+  - {name: LambdaTest, tier: 2, type: product, aliases: [TestMu AI]}
+  - {name: MoEngage, tier: 2, type: product}
+  - {name: GreyOrange, tier: 2, type: product}
+  - {name: Axtria, tier: 2, type: product}
+  - {name: Indus Valley Partners, tier: 2, type: product}
+  - {name: Ecom Express, tier: 2, type: product}
+  - {name: upGrad, tier: 2, type: product}
+  - {name: Classplus, tier: 2, type: product}
+  - {name: Atlan, tier: 2, type: product}
+  - {name: Wadhwani AI, tier: 2, type: product, aliases: [Wadhwani Institute for Artificial Intelligence]}
+  - {name: Leena AI, tier: 3, type: product}
+  - {name: Netomi, tier: 3, type: product}
+  - {name: Spyne, tier: 3, type: product}
+  - {name: AiSensy, tier: 3, type: product}
+  - {name: LimeChat, tier: 3, type: product}
+  - {name: SquadStack, tier: 3, type: product}
+  - {name: Adda247, tier: 3, type: product}
+  - {name: Healthians, tier: 3, type: product}
+  - {name: Park+, tier: 3, type: product, aliases: [Park Plus]}
+  - {name: Stashfin, tier: 3, type: product}
+  - {name: Zupee, tier: 3, type: product}
+  - {name: Junglee Games, tier: 3, type: product}
+  - {name: WinZO, tier: 3, type: product}
+
+  # ---------- Strong product companies outside NCR (consider at 18+ LPA or remote) ----------
+  - {name: Razorpay, tier: 1, type: product}
+  - {name: CRED, tier: 2, type: product, lever: cred}
+  - {name: Groww, tier: 1, type: product, greenhouse: groww}
+  - {name: PhonePe, tier: 1, type: product}
+  - {name: Meesho, tier: 1, type: product}
+  - {name: Swiggy, tier: 1, type: product}
+  - {name: Flipkart, tier: 1, type: product}
+  - {name: Zepto, tier: 2, type: product}
+  - {name: Atlassian, tier: 1, type: mnc}
+  - {name: Intuit, tier: 1, type: mnc}
+  - {name: Walmart Global Tech, tier: 1, type: mnc, aliases: [Walmart]}
+  - {name: Rippling, tier: 1, type: mnc}
+  - {name: Postman, tier: 2, type: product}
+  - {name: BrowserStack, tier: 2, type: product}
+  - {name: Freshworks, tier: 1, type: product}
+  - {name: Zeta, tier: 2, type: product}
+  - {name: Juspay, tier: 2, type: product}
+  - {name: Sarvam AI, tier: 2, type: product, ashby: sarvam}
+  - {name: Databricks, tier: 1, type: mnc, greenhouse: databricks}
+  - {name: InMobi, tier: 1, type: product, greenhouse: inmobi}
+  - {name: Dream11, tier: 2, type: product, aliases: [Dream Sports]}
+  - {name: Canonical, tier: 1, type: mnc, greenhouse: canonical}
+  - {name: GitLab, tier: 1, type: mnc, greenhouse: gitlab}
+
+  # ---------- Large IT services / engineering services in NCR (stable; pay varies) ----------
+  - {name: Thoughtworks, tier: 1, type: services, ashby: thoughtworks}
+  - {name: Publicis Sapient, tier: 1, type: services}
+  - {name: Nagarro, tier: 1, type: services}
+  - {name: HCLTech, tier: 1, type: services, aliases: [HCL Technologies]}
+  - {name: GlobalLogic, tier: 1, type: services}
+  - {name: Coforge, tier: 1, type: services}
+  - {name: Infogain, tier: 2, type: services}
+
+  # ---------- Added: more NCR employers (product, GCC, AI) — tiers are a starting point ----------
+  - {name: EaseMyTrip, tier: 1, type: product, aliases: [Easy Trip Planners, Easemytrip]}
+  - {name: Nykaa, tier: 1, type: product, aliases: [FSN E-Commerce Ventures]}
+  - {name: Snapdeal, tier: 2, type: product, aliases: [AceVector]}
+  - {name: HealthKart, tier: 2, type: product, aliases: [Bright Lifecare]}
+  - {name: InsuranceDekho, tier: 2, type: product}
+  - {name: Credgenics, tier: 2, type: product}
+  - {name: Indifi, tier: 2, type: product, aliases: [Indifi Technologies]}
+  - {name: GeeksforGeeks, tier: 2, type: product}
+  - {name: Hero MotoCorp, tier: 1, type: product}
+  - {name: Maruti Suzuki, tier: 1, type: product, aliases: [Maruti Suzuki India]}
+  - {name: Testbook, tier: 3, type: product}
+  - {name: Coding Ninjas, tier: 3, type: product}
+  - {name: CityMall, tier: 3, type: product}
+  - {name: Droom, tier: 3, type: product}
+  - {name: Deutsche Telekom Digital Labs, tier: 1, type: mnc, aliases: [DT Digital Labs, Deutsche Telekom]}
+  - {name: United Airlines, tier: 1, type: mnc, aliases: [United Airlines Business Services]}
+  - {name: Thales, tier: 1, type: mnc, aliases: [Thales India]}
+  - {name: Stryker, tier: 1, type: mnc}
+  - {name: Colt Technology Services, tier: 1, type: mnc, aliases: [Colt]}
+  - {name: ION Group, tier: 1, type: mnc, aliases: [ION]}
+  - {name: WSP, tier: 1, type: mnc, aliases: [WSP in India]}
+  - {name: Honeywell, tier: 1, type: mnc}
+  - {name: Bechtel, tier: 1, type: mnc}
+  - {name: STMicroelectronics, tier: 1, type: mnc, aliases: [ST Microelectronics]}
+  - {name: Siemens Healthineers, tier: 1, type: mnc}
+  - {name: Genpact, tier: 1, type: services}
+  - {name: WNS, tier: 1, type: services, aliases: [WNS Global Services]}
+  - {name: Accenture, tier: 1, type: services, aliases: [Accenture in India, Accenture services Pvt Ltd]}
+  - {name: Capgemini, tier: 1, type: services}
+  - {name: KPMG, tier: 1, type: consulting, aliases: [KPMG India, KPMG Global Services]}
+  - {name: PwC, tier: 1, type: consulting, aliases: [PwC India, PricewaterhouseCoopers]}
+  - {name: R Systems, tier: 2, type: services, aliases: [R Systems International]}
+  - {name: Birlasoft, tier: 1, type: services}
+  - {name: Sopra Steria, tier: 1, type: services}
+  - {name: Xebia, tier: 2, type: services}
+  - {name: Successive Technologies, tier: 2, type: services}
+  - {name: TO THE NEW, tier: 2, type: services, aliases: [TTN, To The New]}
+  - {name: Kellton, tier: 2, type: services, aliases: [Kellton Tech]}
+  - {name: Daffodil Software, tier: 2, type: services}
+  - {name: Josh Technology Group, tier: 2, type: services}
+  - {name: Techolution, tier: 2, type: services}
+  - {name: Synechron, tier: 1, type: services}
+  - {name: Big Oh Tech, tier: 3, type: services}
+  - {name: Skets Studio, tier: 3, type: services}
+  - {name: Kornferry, tier: 1, type: mnc, aliases: [Korn Ferry]}
+  - {name: Spark Eighteen, tier: 3, type: services}
+  - {name: Meritto, tier: 2, type: product, aliases: [NoPaperForms]}
+  - {name: Grapes Worldwide, tier: 3, type: services}
+  - {name: Gigaforce, tier: 3, type: product}
+  - {name: Extuent, tier: 3, type: services}
+  - {name: Rightsline, tier: 2, type: product}
+  - {name: Dataart Technologies, tier: 1, type: services, aliases: [DataArt]}
