@@ -152,10 +152,11 @@ def fill(w, values: dict):
     return snap
 
 
-def upload_resume(w, fid):
+def upload_resume(w, fid, path=None):
+    """Upload a file into input [data-jh=fid]; defaults to the resume (pass path for e.g. a cover letter)."""
     p = _current(w)
-    path = config.profile().get("resume_pdf")
-    p.locator(f'[data-jh="{fid}"]').first.set_input_files(path)
+    path = path or config.profile().get("resume_pdf")
+    p.locator(f'input[type=file][data-jh="{fid}"]').last.set_input_files(path)
     p.wait_for_timeout(4000)
     snap = snapshot(w)
     snap["uploaded"] = path
@@ -288,3 +289,9 @@ def upload_any(w):
     snap = aria(w)
     snap["uploaded"] = config.profile().get("resume_pdf")
     return snap
+
+
+def frames(w):
+    """List the current page's frame URLs (for forms embedded in an iframe: open the frame URL directly)."""
+    p = _current(w)
+    return {"url": p.url, "frames": [f.url for f in p.frames]}

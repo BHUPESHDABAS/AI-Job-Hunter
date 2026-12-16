@@ -32,6 +32,20 @@ function tierChip(t, src) {
   const label = { 1: "Tier 1 · stable", 2: "Tier 2", 3: "Tier 3 · risky" }[t];
   return `<span class="chip t${t}" title="Source: ${esc(src || "")}">${label}</span>`;
 }
+// company check (operator_tools/company_check.py): size + AmbitionBox/Glassdoor rating, plus DTU alumni and applicants
+function companyChip(j) {
+  let out = "";
+  if (j.gate) {
+    const size = j.li_size ? j.li_size.replace(" employees", "") : "";
+    const rating = j.ab_rating != null ? `AB ${j.ab_rating}` : j.gd_rating != null ? `GD ${j.gd_rating}` : "";
+    const label = ({ pass: "✓ Company", maybe: "~ Company", fail: "✗ Company", unknown: "? Company" }[j.gate] || j.gate)
+      + (j.gate_score != null ? ` ${Math.round(j.gate_score)}` : "");
+    out += `<span class="chip gate-${esc(j.gate)}" title="${esc(j.gate_why || "")}">${label}${size ? " · " + esc(size) : ""}${rating ? " · " + esc(rating) : ""}</span>`;
+  }
+  if (j.li_dtu) out += `<span class="chip ref" title="Employees who attended DTU: referral leads">DTU alumni ${j.li_dtu}</span>`;
+  if (j.applicants != null) out += `<span class="chip ${j.applicants > 100 ? "t3" : "ver"}" title="Applicants when last checked">${j.applicants > 100 ? "100+" : j.applicants} applicants</span>`;
+  return out;
+}
 function deadlineChip(d) {
   if (!d) return "";
   const days = Math.floor((new Date(d + "T23:59:59") - Date.now()) / 86400000);
@@ -123,7 +137,7 @@ const PAGE_HEAD = {
   pipeline: ["Pipeline", "Your applications, stage by stage"],
   companies: ["Companies", "Stability tiers and careers-page sources"],
   runs: ["Runs & Usage", "Fetch history and Claude usage against your daily cap"],
-  hidden: ["Filtered Out", "Jobs you haven't applied to that the filters removed or that were skipped after review, with the reason"],
+  hidden: ["Filtered Out", "Jobs the latest run's filters removed, or that were skipped after review since that run, with the reason (cleared on every Run)"],
 };
 const PENDING_STATUSES = { new: "New", shortlisted: "Shortlisted (needs you)" };
 const APPLIED_STATUSES = { applied: "Applied", recruiter_call: "Recruiter call", interviewing: "Interviewing", offer: "Offer", rejected: "Rejected" };
@@ -219,7 +233,7 @@ function rowHtml(j) {
       <div class="company">${esc(j.company)}${isRecent(j.first_seen) && j.status === "new" ? ' <span class="chip new">new</span>' : ""}</div>
       <div class="title">${esc(j.title)}</div>
       <div class="sub">${sub}</div>
-      <div class="chips">${prioChip(j)}${deadlineChip(j.apply_by)}${tierChip(j.tier, j.tier_source)}${locChip(j.loc_class)}${src}
+      <div class="chips">${prioChip(j)}${deadlineChip(j.apply_by)}${tierChip(j.tier, j.tier_source)}${companyChip(j)}${locChip(j.loc_class)}${src}
         ${j.est_base || j.company_band ? `<span class="chip pay" title="Rough base-pay estimate (Claude)">₹ ~${esc(j.est_base || j.company_band)} LPA</span>` : ""}
         ${flags.map(flagChip).join("")}</div>
       ${why}

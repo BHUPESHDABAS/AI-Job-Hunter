@@ -58,6 +58,15 @@ CREATE TABLE IF NOT EXISTS events (
 );
 
 CREATE TABLE IF NOT EXISTS kv (k TEXT PRIMARY KEY, v TEXT);
+
+-- referral leads found by operator_tools/referrals.py; messages are drafts the user sends themselves
+CREATE TABLE IF NOT EXISTS referrals (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  job_id TEXT, company_key TEXT, name TEXT, profile_url TEXT, headline TEXT,
+  degree TEXT, mutuals INTEGER, kind TEXT, score REAL,
+  message TEXT, status TEXT DEFAULT 'drafted', created_at TEXT, updated_at TEXT, notes TEXT,
+  UNIQUE(job_id, profile_url)
+);
 """
 
 
@@ -89,6 +98,14 @@ def init() -> None:
     if "discover_tried_at" not in cols:
         conn.execute("ALTER TABLE companies ADD COLUMN discover_tried_at TEXT")
         conn.execute("UPDATE companies SET discover_tried_at=COALESCE(discovered_at, updated_at) WHERE curated=1")
+    # company check (operator_tools/company_check.py): size / employee reviews / stage → gate pass|fail|unknown
+    for col, typ in (("li_size", "TEXT"), ("li_members", "INTEGER"), ("li_engineers", "INTEGER"), ("ab_employees", "TEXT"),
+                     ("ab_rating", "REAL"), ("ab_reviews", "INTEGER"), ("ab_job_security", "REAL"), ("ab_wlb", "REAL"),
+                     ("emp_est", "INTEGER"), ("stage", "TEXT"), ("gate", "TEXT"), ("gate_why", "TEXT"), ("checked_at", "TEXT"),
+                     ("li_url", "TEXT"), ("ab_url", "TEXT"), ("li_founded", "INTEGER"), ("li_type", "TEXT"), ("li_dtu", "INTEGER"),
+                     ("gd_url", "TEXT"), ("gd_rating", "REAL"), ("gd_reviews", "INTEGER"), ("li_id", "TEXT"), ("gate_score", "REAL")):
+        if col not in cols:
+            conn.execute(f"ALTER TABLE companies ADD COLUMN {col} {typ}")
     conn.commit()
     conn.close()
 

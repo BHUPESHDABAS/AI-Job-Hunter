@@ -173,6 +173,23 @@ These were rebuilt from the session transcript after the original temp folder wa
 - **In progress when this log was written:** Lights Out Junior SDE (Easy Apply, on the work-authorization page).
 - **Email rule agreed:** when a site is signed in with a Google account, use that same address in the form's email field (not the one printed on the resume).
 
+### 16 Dec: stable companies, freshness, referrals
+- **Goal:** move from a startup to a stable company. Applying to everything is out; each company is checked first.
+- **Company check** ([operator_tools/company_check.py](operator_tools/company_check.py)):
+  - **Size:** 60+ real employees. LinkedIn members are cross-checked against the official size band and the engineering headcount, because members can include ex-employees.
+  - **Ratings:** AmbitionBox, with Glassdoor as backup, needs 3.0+ on about 50 reviews.
+  - **Storage:** results are cached in the `companies` table and shown as a chip on dashboard cards.
+- **Order** ([operator_tools/fresh_queue.py](operator_tools/fresh_queue.py)):
+  - **First:** jobs with under 100 applicants. Jobs past 100 still get applied to, after those.
+  - **Then:** jobs posted in the last 24 h before 1–3 days old, then company check, tier and fit.
+  - **`--probe N`** reads live applicant counts.
+- **Runs:** the user runs the pipeline manually 3 times a day (about 9:30, 14:00 and 19:00) and the apply session follows each run.
+- **Referrals** ([operator_tools/referrals.py](operator_tools/referrals.py)):
+  - **Who:** LinkedIn people search for 1st-degree connections, then DTU alumni, then 2nd-degree engineers at the company.
+  - **Output:** ranked leads with drafted messages, saved to the `referrals` table and `data/referrals.md`. The user sends every message.
+- **Filtered out tab:** cleared on every dashboard Run. `POST /api/filtered/clear?keep=N` clears it by hand.
+- **Expected CTC:** set per location (Delhi NCR vs outside) in the git-ignored `config/profile.yaml`; jobs posted below the minimum CTC are skipped.
+
 ---
 
 ## 4. Rules we agreed (still in force)
@@ -193,6 +210,11 @@ These were rebuilt from the session transcript after the original temp folder wa
 5. **Don't touch a form the user is filling** (stop if text appears that Claude didn't type).
 6. **No bypassing bot checks** (Darwinbox Cloudflare). Cutshort is not automated. Keep human pacing on LinkedIn and Naukri.
 7. **Check the required years in the full job description before applying.** Skip 4+ years; 3 years is a stretch, decided case by case.
+8. **Company check before applying:**
+   - Size: 60+ real employees.
+   - Ratings: AmbitionBox or Glassdoor 3.0+ on about 50 reviews.
+   - Order: under-100-applicant jobs first.
+9. **Referral messages are drafts.** Never click Connect or Send on LinkedIn: the user sends them.
 
 ---
 

@@ -189,6 +189,11 @@ main { padding: 20px 32px 60px; }
 .chip.t2 { background: var(--blue-soft); color: var(--blue); }
 .chip.t3 { background: var(--orange-soft); color: var(--orange); }
 .chip.ver { background: var(--green-soft); color: var(--green); }
+.chip.gate-pass { background: var(--green-soft); color: var(--green); }
+.chip.gate-fail { background: var(--orange-soft); color: var(--orange); }
+.chip.gate-maybe { background: var(--blue-soft); color: var(--blue); }
+.chip.gate-unknown { background: var(--grey-soft); color: var(--grey); }
+.chip.ref { background: var(--blue-soft); color: var(--blue); }
 .chip.li { background: var(--linkedin-soft); color: var(--linkedin); }
 .chip.pay { background: transparent; color: var(--green); font-weight: 600; padding-left: 2px; }
 .chip.flag { background: var(--red-soft); color: var(--red); }

@@ -38,6 +38,11 @@ def views_today(conn, site):
     return int(db.kv_get(conn, f"views:{site}:{db.today()}", 0))
 
 
+def views_left(conn, site):
+    cap = int((settings().get("daily_page_views") or {}).get(site, DEFAULT_CAPS.get(site, 50)))
+    return cap - views_today(conn, site)
+
+
 def count_view(conn, site):
     """Call before each page load on a logged-in site; raises CapReached past the daily cap."""
     cap = int((settings().get("daily_page_views") or {}).get(site, DEFAULT_CAPS.get(site, 50)))

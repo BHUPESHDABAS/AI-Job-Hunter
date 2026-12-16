@@ -13,10 +13,10 @@ import threading
 from urllib.parse import quote
 
 from . import browser, config, db
-from .browser import CapReached, count_view
+from .browser import CapReached, count_view, views_left
 from .formfill import merge_meta
 from .scoring import quick_pass
-from .textutil import company_key, html_to_text, parse_any_date
+from .textutil import company_key, days_ago, html_to_text, parse_any_date
 
 
 def _wait(page, a, b):
@@ -27,15 +27,42 @@ def _cfg():
     return config.settings().get("portals", {}) or {}
 
 
-def _recent_fetch(conn, hours=30) -> bool:
+def _hours_since_fetch(conn):
+    """Hours since the last successful Naukri + LinkedIn fetch (None if never)."""
     from datetime import datetime, timezone
     last = db.kv_get(conn, "portals_last_ok")
-    if not last:
-        return False
     try:
-        return (datetime.now(timezone.utc) - datetime.fromisoformat(last)).total_seconds() < hours * 3600
+        return (datetime.now(timezone.utc) - datetime.fromisoformat(last)).total_seconds() / 3600 if last else None
     except ValueError:
+        return None
+
+
+def _window_days(conn, first_run_days=7) -> int:
+    """Posted-within window sized to the gap since the last fetch, so runs 2-3x a day read only the last 24 h
+    (fast, nothing re-read) and a skipped day still misses nothing. Naukri's jobAge takes 1/3/7/15/30 days."""
+    if _max_age():
+        return 1  # strict mode: only the last 24 h, whatever the gap since the last run
+    h = _hours_since_fetch(conn)
+    if h is None:
+        return first_run_days
+    return 1 if h <= 24 else 3 if h <= 72 else first_run_days
+
+
+def _max_age() -> int:
+    """portals.max_posted_age_days: keep only jobs posted within this many days (0 = no limit)."""
+    return int(_cfg().get("max_posted_age_days", 0) or 0)
+
+
+def _too_old(job, unknown_ok=True) -> bool:
+    """True if the job was posted before the max-age limit. posted_at is a date, so 1 = today or yesterday.
+    unknown_ok: keep jobs with no posted date (searches already filter by date; recommendation lists don't)."""
+    lim = _max_age()
+    if not lim:
         return False
+    d = days_ago(job.get("posted_at"))
+    if d is None:
+        return not unknown_ok
+    return d > lim
 
 
 def _rotate(conn, key, items, n):
@@ -108,7 +135,8 @@ def naukri_fetch(w, conn, known: set, log) -> list[dict]:
     searches = _rotate(conn, "naukri_cursor",
                        [(k, l) for k in c.get("keywords", []) for l in c.get("locations", ["delhi-ncr"])],
                        int(c.get("searches_per_run", 8)))
-    age = 1 if _recent_fetch(conn) else c.get("job_age_days", 7)  # after the first run: only newly posted jobs
+    age = _window_days(conn, int(c.get("job_age_days", 7)))  # 1 day when run daily or more often
+    log(f"  naukri: jobs posted in the last {age} day(s)")
     max_pages = int(c.get("max_pages_per_search", 8))
     have = {r["ext_id"] for r in conn.execute("SELECT ext_id FROM jobs WHERE source='naukri'")}
     seen_run: set = set()
@@ -123,9 +151,16 @@ def naukri_fetch(w, conn, known: set, log) -> list[dict]:
 
     try:
         # Incremental crawl: newest first (sort=f), page until a page has nothing we haven't seen.
+        # Keep enough of today's Naukri budget for the full descriptions + recommendation tabs.
+        reserve = int(c.get("details_per_run", 45)) + 6
         for k, l in searches:
-            pages = 0
+            if views_left(conn, "naukri") <= reserve:
+                log(f"  naukri: stopping searches to keep {reserve} page views for descriptions")
+                break
+            pages, dry = 0, 0
             for pg in range(1, max_pages + 1):
+                if pg > 1 and views_left(conn, "naukri") <= reserve:
+                    break
                 u = (f"https://www.naukri.com/{_nk_slug(k)}-jobs-in-{l}{'' if pg == 1 else f'-{pg}'}"
                      f"?experience={c.get('experience', 2)}&jobAge={age}&sort=f")
                 before = len(captured)
@@ -142,12 +177,17 @@ def naukri_fetch(w, conn, known: set, log) -> list[dict]:
                 # run must not end the crawl: date-sorted Naukri results match loosely, so every keyword's
                 # first page is mostly the same newest postings and the relevant ones sit on later pages.
                 fresh = [b for b in batch if b.get("jobId") and b["jobId"] not in have]
+                novel = [b for b in fresh if b["jobId"] not in seen_run]
                 seen_run.update(b.get("jobId") for b in batch)
                 if not batch or len(batch) < 20:
                     break  # last page
                 if age > 1 and not fresh:
                     break  # wide window: older pages are already stored
-                # age == 1 (daily runs): the whole result set is small (~50-80), so read every page
+                # Daily runs: results match loosely, so pages overlap heavily with other keywords.
+                # Stop after two pages in a row that add nothing new (not stored, not seen this run).
+                dry = 0 if novel else dry + 1
+                if dry >= 2:
+                    break
             log(f"  naukri: '{k}' ({l}, last {age}d, newest first) → {pages} page(s), {len(seen_run)} jobs so far")
         if c.get("recommended", True):
             # Naukri's own matches for your profile: every tab (Handpicked / Applies / Preferences / You might like)
@@ -175,7 +215,7 @@ def naukri_fetch(w, conn, known: set, log) -> list[dict]:
         log(f"  naukri: {e}")
     page.remove_listener("response", on_resp)
 
-    jobs, seen = [], set()
+    jobs, seen, old = [], set(), 0
     for j in captured:
         if not j.get("jobId") or j["jobId"] in seen:
             continue
@@ -183,9 +223,14 @@ def naukri_fetch(w, conn, known: set, log) -> list[dict]:
         job = _nk_job(j)
         if j["jobId"] in rec_tags:
             job["meta"]["recommended"] = f"Naukri: {rec_tags[j['jobId']]}"
+        if _too_old(job, unknown_ok=j["jobId"] not in rec_tags):
+            old += 1
+            continue
         if quick_pass(job["title"], job["location"] or ""):
             jobs.append(job)
     jobs.sort(key=lambda x: not x["meta"].get("recommended"))  # profile matches get full descriptions first
+    if old:
+        log(f"  naukri: dropped {old} job(s) posted more than {_max_age()} day(s) ago")
     log(f"  naukri: {len(seen)} unique jobs, {len(jobs)} pass title/location filter "
         f"({sum(1 for x in jobs if x['meta'].get('recommended'))} recommended for your profile)")
 
@@ -349,7 +394,9 @@ def linkedin_fetch(w, conn, known: set, log) -> list[dict]:
         return []
     # LinkedIn's own filters (verified in the URL): f_TPR = posted within, sortBy=DD = most recent,
     # f_E = experience level, start = paging, f_EA = under 10 applicants, f_JIYN = in your network.
-    tpr = "r86400" if _recent_fetch(conn) else "r604800"
+    days = _window_days(conn)
+    tpr = f"r{days * 86400}"  # r86400 = 24 h, r259200 = 3 days, r604800 = 7 days
+    log(f"  linkedin: jobs posted in the last {days} day(s)")
     common = f"&f_TPR={tpr}&sortBy=DD" + (f"&f_E={c['experience_levels']}" if c.get("experience_levels") else "")
     plan = [(f"{k} jobs in {l}", common, None)
             for k, l in _rotate(conn, "li_auth_cursor", [(k, l) for k in c.get("keywords", []) for l in c.get("locations", [])],
@@ -357,8 +404,9 @@ def linkedin_fetch(w, conn, known: set, log) -> list[dict]:
     if c.get("special_passes", True) and db.kv_get(conn, "li_passes_day") != db.today():
         # once a day per location: high-response pools, tagged on the jobs they contain
         for l in c.get("locations", []):
-            plan.append((f"{c.get('pass_keyword', 'software engineer')} jobs in {l}", f"&f_TPR=r604800&sortBy=DD&f_EA=true", "under_10"))
-            plan.append((f"{c.get('pass_keyword', 'software engineer')} jobs in {l}", f"&f_TPR=r604800&sortBy=DD&f_JIYN=true", "in_network"))
+            ptpr = tpr if _max_age() else "r604800"
+            plan.append((f"{c.get('pass_keyword', 'software engineer')} jobs in {l}", f"&f_TPR={ptpr}&sortBy=DD&f_EA=true", "under_10"))
+            plan.append((f"{c.get('pass_keyword', 'software engineer')} jobs in {l}", f"&f_TPR={ptpr}&sortBy=DD&f_JIYN=true", "in_network"))
         db.kv_set(conn, "li_passes_day", db.today())
 
     page = w.new_page()
@@ -431,6 +479,8 @@ def linkedin_fetch(w, conn, known: set, log) -> list[dict]:
                     if budget <= 0 or (is_rec and rec_read >= rec_budget):
                         break
                     jj = _li_card(g)
+                    if _too_old(jj, unknown_ok=not tag):
+                        continue  # don't spend a page view on a job we won't keep
                     if quick_pass(jj["title"], jj["location"]):
                         d = read_details(g["id"])
                         if d:
@@ -444,9 +494,12 @@ def linkedin_fetch(w, conn, known: set, log) -> list[dict]:
     except CapReached as e:
         log(f"  linkedin: {e}")
 
-    jobs, fetched, direct = [], 0, 0
+    jobs, fetched, direct, old = [], 0, 0, 0
     for cid, card in cards.items():
         job = _li_card(card)
+        if _too_old(job, unknown_ok=not tags.get(cid)):
+            old += 1
+            continue
         if not quick_pass(job["title"], job["location"]):
             continue
         for t in tags.get(cid, ()):
@@ -464,6 +517,8 @@ def linkedin_fetch(w, conn, known: set, log) -> list[dict]:
                 job["meta"]["careers_direct"] = d["dest"]
                 direct += 1
         jobs.append(job)
+    if old:
+        log(f"  linkedin: dropped {old} job(s) posted more than {_max_age()} day(s) ago")
     log(f"  linkedin: {len(cards)} unique, {len(jobs)} relevant; read {fetched} descriptions, {direct} apply on the company's own site")
     return jobs
 
@@ -484,8 +539,10 @@ def collect(w, known: set, log, out: list):
     return f"{len(out)} jobs from logged-in portals"
 
 
-def collect_blocking(known: set, log, timeout=1800) -> list[dict]:
-    """Called from the pipeline (any thread). Runs the fetch on the browser worker and waits."""
+def collect_blocking(known: set, log, timeout=5400) -> list[dict]:
+    """Called from the pipeline (any thread). Runs the fetch on the browser worker and waits.
+    The Naukri + LinkedIn fetch at human pacing can take over 30 minutes; the old 30-minute limit made the
+    pipeline store only Naukri's jobs while LinkedIn's (appended to `out` a moment later) were lost."""
     import time
     out: list[dict] = []
     w = browser.worker()
@@ -493,9 +550,12 @@ def collect_blocking(known: set, log, timeout=1800) -> list[dict]:
     t0 = time.time()
     while w.tasks[tid]["status"] in ("queued", "running") and time.time() - t0 < timeout:
         time.sleep(1)
+    if w.tasks[tid]["status"] in ("queued", "running"):
+        log(f"  portals: still fetching after {timeout // 60} min; storing the {len(out)} jobs collected so far "
+            "(anything fetched later this run is not saved)")
     if w.tasks[tid]["status"] == "failed":
         log(f"  portals: {w.tasks[tid]['message']}")
-    return out
+    return list(out)
 
 
 def linkedin_read_jobs(w, ids: list):

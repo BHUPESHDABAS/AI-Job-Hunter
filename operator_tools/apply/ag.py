@@ -5,6 +5,7 @@
   ag.py type <role> "<name>" "<text>" [Key] [nth]   ag.py aria [chars]   ag.py switch   ag.py mark <job_id> <status>
 """
 import json, os, sqlite3, sys, urllib.request, urllib.parse
+sys.stdout.reconfigure(encoding="utf-8", errors="replace")  # Windows consoles default to cp1252
 API = "http://127.0.0.1:8765"
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 DB = os.path.join(ROOT, "data", "jobhunter.db")
@@ -16,8 +17,15 @@ def call(path, body=None, method="POST"):
     with urllib.request.urlopen(req, timeout=180) as r:
         return json.loads(r.read())
 
+def open_url(url):
+    # On Windows, closing the last tab closes Chrome; the server relaunches it on the next call.
+    try:
+        return call("/api/agent/open", {"url": url})
+    except Exception:
+        return call("/api/agent/open", {"url": url})
+
 def show(d):
-    json.dump(d, open(LAST, "w"))
+    json.dump(d, open(LAST, "w", encoding="utf-8"))
     print("URL:", d.get("url", "")[:140], "| tabs:", d.get("tabs"))
     if d.get("error"): print("ERROR:", d["error"])
     if d.get("filled") is not None: print("FILLED:", d.get("filled"), "FAILED:", d.get("failed"))
@@ -36,18 +44,18 @@ if cmd == "open":
         url = sqlite3.connect(DB).execute("SELECT url FROM jobs WHERE id=?", (args[0],)).fetchone()[0]
     try: call("/api/agent/close")
     except Exception: pass
-    show(call("/api/agent/open", {"url": url}))
+    show(open_url(url))
 elif cmd == "go":   # open the saved direct careers link (falls back to apply_url, then the job URL)
     con = sqlite3.connect(DB)
     url = con.execute("SELECT coalesce(json_extract(meta,'$.careers_direct'), json_extract(meta,'$.apply_url'), url) FROM jobs WHERE id=?", (args[0],)).fetchone()[0]
     for _ in range(3):
         try: call("/api/agent/close")
         except Exception: break
-    show(call("/api/agent/open", {"url": url}))
+    show(open_url(url))
 elif cmd == "state":
     show(call("/api/agent/state" + ("?shot=true" if args else ""), method="GET"))
 elif cmd == "click":
-    last = json.load(open(LAST)); want = args[0].lower(); nth = int(args[1]) if len(args) > 1 else 0
+    last = json.load(open(LAST, encoding="utf-8")); want = args[0].lower(); nth = int(args[1]) if len(args) > 1 else 0
     hits = [b for b in last.get("buttons", []) if b["t"].lower() == want] or [b for b in last.get("buttons", []) if want in b["t"].lower()]
     if len(hits) <= nth: print("NO BUTTON matching", args[0]); sys.exit(1)
     show(call("/api/agent/click", {"bid": hits[nth]["b"]}))

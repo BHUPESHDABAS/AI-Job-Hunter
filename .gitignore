@@ -11,3 +11,24 @@ operator_tools/**/*.json
 *.log
 .DS_Store
 .claude/
+PRIVATE_FILES_BACKUP.txt
+# generated cover letters (personal data)
+cover_letters/out/
+
+# personal documents, databases and secrets: never commit
+*.pdf
+*.docx
+*.db
+*.sqlite
+*.sqlite3
+.env
+.env.*
+*.pem
+*.key
+id_rsa*
+id_ed25519*
+credentials*.json
+secrets*
+*.cookies
+cookies*.json
+storage_state*.json

@@ -50,7 +50,28 @@ APPLIED_SQL = "j.status IN ('applied','recruiter_call','interviewing','offer','r
 # Pending = still yours to act on (never applied, not skipped, passed the filters — or shortlisted by you).
 PENDING_SQL = "(j.status='shortlisted' OR (j.status='new' AND j.hidden=0))"
 # Filtered out = not applied, but removed by the filters or skipped after review.
-FILTERED_SQL = "(j.status='skipped' OR (j.status='new' AND j.hidden=1))"
+FILTERED_ALL_SQL = "(j.status='skipped' OR (j.status='new' AND j.hidden=1))"
+# The Filtered out tab only lists what was filtered/skipped since the last clear (kv 'filtered_since',
+# reset whenever a run starts from the dashboard). Older rows stay in the DB for de-duplication and the ledger.
+FILTERED_SINCE_KEY = "filtered_since"
+FILTERED_KEEP_KEY = "filtered_keep_ids"  # rows kept on the tab by a "clear but keep the latest N"
+_FILTERED_AT = "(CASE WHEN j.status='skipped' THEN COALESCE(j.status_at, j.first_seen) ELSE j.first_seen END)"
+FILTERED_SQL = ("(" + FILTERED_ALL_SQL + " AND (" + _FILTERED_AT + " > COALESCE((SELECT json_extract(v,'$') FROM kv WHERE k='"
+                + FILTERED_SINCE_KEY + "'), '') OR j.id IN (SELECT value FROM kv, json_each(kv.v) WHERE kv.k='"
+                + FILTERED_KEEP_KEY + "')))")
+
+
+def clear_filtered(keep: int = 0) -> str:
+    """Clear the Filtered out tab, keeping the `keep` most recently filtered jobs. Returns the new cutoff."""
+    c = conn()
+    cutoff = db.now_iso()
+    ids = [r["id"] for r in c.execute(f"SELECT j.id FROM jobs j WHERE {FILTERED_ALL_SQL} ORDER BY {_FILTERED_AT} DESC, j.rowid DESC LIMIT ?",
+                                      (keep,))] if keep > 0 else []
+    db.kv_set(c, FILTERED_KEEP_KEY, ids)
+    db.kv_set(c, FILTERED_SINCE_KEY, cutoff)
+    return cutoff
+
+
 REASON_SQL = """CASE
   WHEN j.status='skipped' AND COALESCE(j.notes,'') LIKE '%CLOSED%' THEN 'Closed / expired'
   WHEN j.status='skipped' AND COALESCE(j.notes,'') LIKE 'Claude review:%' THEN 'Skipped after reading the JD'
@@ -71,6 +92,8 @@ LIST_COLS = """j.id, j.source, j.source_kind, j.company, j.company_key, j.title,
   j.flags, j.exp_min, j.salary_text, json_extract(j.llm,'$.verdict') AS verdict, json_extract(j.llm,'$.why[0]') AS why,
   json_extract(j.llm,'$.est_base_lpa') AS est_base, json_extract(j.meta,'$.careers_match.job_id') AS cm_id,
   json_extract(j.meta,'$.careers_direct') AS cm_direct, j.apply_by, c.tier AS tier, c.tier_source AS tier_source, c.salary_band AS company_band,
+  c.gate AS gate, c.gate_why AS gate_why, c.gate_score AS gate_score, c.li_size AS li_size, c.li_members AS li_members, c.ab_rating AS ab_rating,
+  c.ab_reviews AS ab_reviews, c.gd_rating AS gd_rating, c.li_dtu AS li_dtu, json_extract(j.meta,'$.applicants') AS applicants,
   j.priority, j.notes, j.duplicate_of, (SELECT d.status FROM jobs d WHERE d.id=j.duplicate_of) AS dup_status,
   """ + "(" + REASON_SQL + ") AS reason_cat"
 
@@ -119,6 +142,11 @@ def filtered_reasons(source: str = ""):
         args.append(source)
     rows = conn().execute(f"SELECT ({REASON_SQL}) r, COUNT(*) n FROM jobs j WHERE {' AND '.join(where)} GROUP BY r ORDER BY n DESC", args)
     return [{"reason": r["r"], "n": r["n"]} for r in rows]
+
+
+@app.post("/api/filtered/clear")
+def filtered_clear(keep: int = 0):
+    return {"ok": True, "since": clear_filtered(keep)}
 
 
 @app.get("/api/ledger.csv")
@@ -283,6 +311,7 @@ def start_run(body: RunIn):
     if _run["thread"] and _run["thread"].is_alive():
         raise HTTPException(409, "A run is already in progress")
     log = RunLog(echo=False)
+    clear_filtered()  # Filtered out tab shows only what this run (and later reviews) filter out
 
     def target():
         try:
@@ -350,6 +379,7 @@ class AgentIn(BaseModel):
     bid: str | None = None
     fid: str | None = None
     values: dict | None = None
+    path: str | None = None
     shot: bool = False
 
 
@@ -394,7 +424,7 @@ def agent_fill(body: AgentIn):
 @app.post("/api/agent/upload")
 def agent_upload(body: AgentIn):
     from jobhunter import agent
-    return _agent(agent.upload_resume, body.fid)
+    return _agent(agent.upload_resume, body.fid, body.path)
 
 
 @app.post("/api/agent/switch")
@@ -460,6 +490,12 @@ def agent_type_role(body: TypeIn):
 def agent_fill_label(body: RoleIn):
     from jobhunter import agent
     return _agent(agent.fill_label, body.items or [])
+
+
+@app.get("/api/agent/frames")
+def agent_frames():
+    from jobhunter import agent
+    return _agent(agent.frames)
 
 
 @app.post("/api/agent/upload_any")

@@ -37,14 +37,14 @@ filters:
 
 llm:
   enabled: true
-  model: haiku                  # haiku = lightest on your plan; sonnet = better judgement
+  model: opus                   # best judgement (user, 16 Dec 2026); haiku = lightest, sonnet = middle
   min_rule_score: 45            # only jobs above this go to Claude
   max_jobs_per_day: 200
   batch_size: 8
   # Daily cap in "list-price-equivalent USD" as reported by Claude Code.
   # Stops all LLM work for the day and notifies you when reached.
   # Calibrate against /usage so this stays within ~30-40% of your daily allowance.
-  daily_budget_usd_equiv: 1.00
+  daily_budget_usd_equiv: 10.00  # raised 16 Dec 2026 for opus scoring (was 1.00 on haiku)
   claude_bin: auto
 
 server:
@@ -54,8 +54,8 @@ server:
 # Logged-in sites (Phase 2): the tool's own Chrome window, human pacing, hard daily caps.
 browser:
   daily_page_views:            # stays far below normal human browsing
-    linkedin: 270               # raised 2026-12-11 at your request (recommendation lists + newest-first searches)
-    naukri: 300                 # raised 2026-12-12 for applying after the paging-fix refetch
+    linkedin: 500               # raised 2026-12-16 evening: room to apply after the 3rd run
+    naukri: 600                 # raised 2026-12-16 evening: room to apply after the 3rd run (searches now stop early)
     instahyre: 40
   naukri_applies_per_day: 15   # Naukri itself allows ~50/day; we stay well under
   delay_seconds: [4, 9]
@@ -63,6 +63,7 @@ browser:
 # Logged-in job search in the tool's Chrome window (rotating searches, human pacing, daily caps above).
 portals:
   enabled: true
+  max_posted_age_days: 1      # Naukri + LinkedIn: search the last 24 h only and drop anything posted before yesterday (0 = old adaptive 1/3/7-day window)
   naukri:
     enabled: true
     # Base keywords + titles of roles you actually applied to (Dec 2026): Gen AI / Agentic / Forward Deployed / LLM.

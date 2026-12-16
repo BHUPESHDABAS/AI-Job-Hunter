@@ -72,7 +72,8 @@ def call(conn, prompt: str, *, system: str, model: str, purpose: str, budget: fl
            "--tools", "", "--strict-mcp-config", "--setting-sources", "", "--no-session-persistence",
            "--system-prompt", system]
     try:
-        proc = subprocess.run(cmd, input=prompt, capture_output=True, text=True, timeout=timeout, cwd=SANDBOX)
+        proc = subprocess.run(cmd, input=prompt, capture_output=True, text=True, encoding="utf-8",
+                              errors="replace", timeout=timeout, cwd=SANDBOX)
     except subprocess.TimeoutExpired as e:
         raise LLMError("Claude call timed out") from e
     try:
