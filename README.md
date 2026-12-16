@@ -136,6 +136,13 @@ Code syncs through GitHub. The data (database, ledger, queues, `profile.yaml`) c
 - **Database mode:** in a shared folder the database runs as one self-contained file (SQLite `journal_mode=DELETE`), so the sync tool never copies a half-written side file.
 - **In-use guard:** `serve` writes `in_use.json` in the shared folder and deletes it when the server stops. If the other machine started it in the last 12 hours, `serve` refuses to start. Use `serve --force` only if that machine is already off.
 
+- **Resume across Windows and macOS:** put the resume PDF in the shared folder and write `resume_pdf: BhupeshDabasSDE_Resume.pdf` (no folder) in the shared `profile.yaml`. Relative paths are looked up in the shared folder, then `config/`, so one profile works on both systems.
+
+**Google Drive for Desktop (Windows + Mac):**
+- Windows: `setx JOBHUNTER_DATA "G:\My Drive\JobHunter"` (the drive letter may differ).
+- macOS: add `export JOBHUNTER_DATA="$HOME/Library/CloudStorage/GoogleDrive-<your-email>/My Drive/JobHunter"` to `~/.zshrc`.
+- Right-click the `JobHunter` folder → **Offline access → Available offline** on both machines, so the database is a real local file and not streamed on demand.
+
 **Switching machines:** stop the server (Ctrl+C) → wait for the cloud app to show "up to date" → `git pull` on the other machine → start the server there.
 
 ## Daily schedule (optional)

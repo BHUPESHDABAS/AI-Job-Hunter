@@ -23,7 +23,18 @@ def _load(name: str, path: Path | None = None) -> dict:
 def profile() -> dict:
     """profile.yaml from the shared data folder if it is there, else config/profile.yaml."""
     shared = DATA_DIR / "profile.yaml"
-    return _load("profile.yaml", shared if shared.exists() else None)
+    p = _load("profile.yaml", shared if shared.exists() else None)
+    # A relative resume path (e.g. "BhupeshDabasSDE_Resume.pdf") is looked up in the data folder, then config/,
+    # so one profile works on Windows and macOS even though the absolute paths differ.
+    r = p.get("resume_pdf")
+    if r and not Path(r).expanduser().is_absolute():
+        for base in (DATA_DIR, CONFIG_DIR, ROOT):
+            if (base / r).exists():
+                p["resume_pdf"] = str(base / r)
+                break
+    elif r:
+        p["resume_pdf"] = str(Path(r).expanduser())
+    return p
 
 
 def settings() -> dict:
