@@ -7,9 +7,9 @@ import shutil
 import subprocess
 
 from . import db
-from .config import DATA_DIR
+from .config import LOCAL_DIR
 
-SANDBOX = DATA_DIR / "llm_sandbox"   # empty cwd so no project files/CLAUDE.md are pulled in
+SANDBOX = LOCAL_DIR / "llm_sandbox"   # empty cwd so no project files/CLAUDE.md are pulled in
 SANDBOX.mkdir(exist_ok=True)
 
 

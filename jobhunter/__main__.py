@@ -23,7 +23,8 @@ def main():
     lg.add_argument("sites", nargs="*", help="any of: linkedin naukri instahyre (default: all)")
     fl = sub.add_parser("fill", help="test: Fill & Review one job (never submits)")
     fl.add_argument("job_id")
-    sub.add_parser("serve", help="start the dashboard")
+    sv = sub.add_parser("serve", help="start the dashboard")
+    sv.add_argument("--force", action="store_true", help="start even if the shared data folder is marked in use by another machine")
     sub.add_parser("budget", help="show today's Claude usage vs budget")
     a = p.parse_args()
 
@@ -65,7 +66,17 @@ def main():
         print(w.tasks[tid]["status"], "—", w.tasks[tid]["message"])
         input("Browser left open for review. Press Enter here to close it… ")
     elif a.cmd == "serve":
+        import atexit
         import uvicorn
+        other = db.claim(force=a.force)
+        if other:
+            print(f"The data folder is in use by '{other['host']}' since {other['since']} (UTC).\n"
+                  "Stop the server there and let the cloud folder finish syncing, then start again here.\n"
+                  "If that machine is already off, use: serve --force")
+            return
+        atexit.register(db.release)
+        if config.SYNCED:
+            print(f"Shared data folder: {config.DATA_DIR}")
         s = config.settings().get("server", {})
         print(f"Dashboard: http://{s.get('host', '127.0.0.1')}:{s.get('port', 8765)}")
         uvicorn.run("web.app:app", host=s.get("host", "127.0.0.1"), port=int(s.get("port", 8765)), log_level="warning")

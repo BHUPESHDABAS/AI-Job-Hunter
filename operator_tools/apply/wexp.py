@@ -8,7 +8,7 @@ k,title,comp,loc,cn,fm,fy,tm=int(sys.argv[1]),*sys.argv[2:5],int(sys.argv[5]),sy
 desc=sys.stdin.read().strip()
 for name,val in (("Job Title",title),("Company",comp),("Location",loc)):
     call("/api/agent/type_role",{"role":"textbox","name":name,"text":val,"exact":True,"nth":k})
-D="/Users/bhupeshdabas/backend-handler/operator_tools/apply/cal2.py"
+D=__import__("os").path.join(__import__("os").path.abspath(__import__("os").path.join(__import__("os").path.dirname(__import__("os").path.abspath(__file__)), "..", "..")), "operator_tools/apply/cal2.py")
 if tm=="current":
     call("/api/agent/click_role",{"role":"checkbox","name":"I currently work here","exact":True,"nth":k})
     subprocess.run(["python3",D,str(cn),fm,fy])

@@ -8,7 +8,7 @@ a=sys.argv[1]; url=a if a.startswith("http") else f"https://www.naukri.com/job-l
 try: call("/api/agent/close")
 except Exception: pass
 d=call("/api/agent/open",{"url":url})
-json.dump(d,open("/Users/bhupeshdabas/backend-handler/operator_tools/apply/last.json","w"))
+json.dump(d,open(__import__("os").path.join(__import__("os").path.abspath(__import__("os").path.join(__import__("os").path.dirname(__import__("os").path.abspath(__file__)), "..")), "operator_tools/apply/last.json"),"w"))
 t=d.get("text","")
 i=t.find("Job description"); head=t[:t.find("Job highlights")] if "Job highlights" in t else t[:600]
 print("URL:", d["url"][:110]); print("HEAD:", re.sub(r"\s*\n\s*"," | ",head)[-420:])

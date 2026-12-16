@@ -2,9 +2,10 @@ import json
 import sqlite3
 from datetime import datetime, timezone
 
-from .config import DATA_DIR
+from .config import DATA_DIR, SYNCED
 
 DB_PATH = DATA_DIR / "jobhunter.db"
+LOCK_PATH = DATA_DIR / "in_use.json"
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS jobs (
@@ -82,8 +83,37 @@ def today() -> str:
 def connect() -> sqlite3.Connection:
     conn = sqlite3.connect(DB_PATH, timeout=30, check_same_thread=False)
     conn.row_factory = sqlite3.Row
-    conn.execute("PRAGMA journal_mode=WAL")
+    # In a cloud-synced folder the database must be a single self-contained file: WAL keeps recent writes in
+    # side files (-wal/-shm) that sync tools can copy half-written. Locally, WAL lets tools read while the server writes.
+    conn.execute("PRAGMA journal_mode=DELETE" if SYNCED else "PRAGMA journal_mode=WAL")
     return conn
+
+
+def claim(force=False):
+    """Mark the shared data folder as in use by this machine. Refuses (returns the other holder) if another
+    machine marked it in the last 12 h; a stale or same-machine mark is taken over. Released by release()."""
+    import os
+    import socket
+    host = socket.gethostname()
+    if LOCK_PATH.exists() and not force:
+        try:
+            cur = json.loads(LOCK_PATH.read_text(encoding="utf-8"))
+            age_h = (datetime.now(timezone.utc) - datetime.fromisoformat(cur["since"])).total_seconds() / 3600
+            if cur.get("host") != host and age_h < 12:
+                return cur
+        except (ValueError, KeyError, OSError):
+            pass
+    LOCK_PATH.write_text(json.dumps({"host": host, "pid": os.getpid(), "since": now_iso()}), encoding="utf-8")
+    return None
+
+
+def release():
+    import socket
+    try:
+        if json.loads(LOCK_PATH.read_text(encoding="utf-8")).get("host") == socket.gethostname():
+            LOCK_PATH.unlink()
+    except (OSError, ValueError):
+        pass
 
 
 def init() -> None:

@@ -1,8 +1,8 @@
 """Answer the current Naukri chatbot question (text box or chip) and show the next one."""
 import json, sys, subprocess, re
-AG = ["python3", "/Users/bhupeshdabas/backend-handler/operator_tools/apply/ag.py"]
+AG = ["python3", __import__("os").path.join(__import__("os").path.abspath(__import__("os").path.join(__import__("os").path.dirname(__import__("os").path.abspath(__file__)), "..", "..")), "operator_tools/apply/ag.py")]
 ans = sys.argv[1]
-last = json.load(open("/Users/bhupeshdabas/backend-handler/operator_tools/apply/last.json"))
+last = json.load(open(__import__("os").path.join(__import__("os").path.abspath(__import__("os").path.join(__import__("os").path.dirname(__import__("os").path.abspath(__file__)), "..", "..")), "operator_tools/apply/last.json")))
 ed = [f for f in last.get("fields", []) if f.get("type") == "editable"]
 chips = [b for b in last.get("buttons", []) if b["t"].lower() == ans.lower()]
 if chips:

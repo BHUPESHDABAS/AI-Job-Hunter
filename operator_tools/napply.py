@@ -1,8 +1,8 @@
 """Open a Naukri job page (id) in the live browser, click its Apply button, report the outcome or the chatbot questions."""
 import json, re, sys, time, urllib.request
 API="http://127.0.0.1:8765"
-LAST="/Users/bhupeshdabas/backend-handler/operator_tools/apply/last.json"
-LOG="/Users/bhupeshdabas/backend-handler/operator_tools/operator_log.jsonl"
+LAST=__import__("os").path.join(__import__("os").path.abspath(__import__("os").path.join(__import__("os").path.dirname(__import__("os").path.abspath(__file__)), "..")), "operator_tools/apply/last.json")
+LOG=__import__("os").path.join(__import__("os").path.abspath(__import__("os").path.join(__import__("os").path.dirname(__import__("os").path.abspath(__file__)), "..")), "operator_tools/operator_log.jsonl")
 def call(p,b=None,get=False):
     r=urllib.request.Request(API+p,data=None if get else json.dumps(b or {}).encode(),headers={"Content-Type":"application/json"},method="GET" if get else "POST")
     return json.loads(urllib.request.urlopen(r,timeout=300).read())

@@ -8,7 +8,7 @@ import json, os, sqlite3, sys, urllib.request, urllib.parse
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")  # Windows consoles default to cp1252
 API = "http://127.0.0.1:8765"
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-DB = os.path.join(ROOT, "data", "jobhunter.db")
+DB = os.path.join(os.environ.get("JOBHUNTER_DATA") or os.path.join(ROOT, "data"), "jobhunter.db")
 LAST = os.path.join(os.path.dirname(os.path.abspath(__file__)), "last.json")
 
 def call(path, body=None, method="POST"):

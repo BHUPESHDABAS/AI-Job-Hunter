@@ -17,7 +17,7 @@ import argparse, csv, datetime as dt, json, os, re, sqlite3, sys
 
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DB = os.path.join(ROOT, "data", "jobhunter.db")
+DB = os.path.join(os.environ.get("JOBHUNTER_DATA") or os.path.join(ROOT, "data"), "jobhunter.db")
 
 BIG_TECH = re.compile(r"\b(google|alphabet|meta|facebook|amazon|aws|apple|netflix|microsoft|nvidia)\b", re.I)
 OK_LOC = re.compile(r"(?i)delhi|ncr|gurgaon|gurugram|noida|ghaziabad|faridabad|remote|work from home|anywhere|"

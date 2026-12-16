@@ -2,7 +2,7 @@ import json, re, sqlite3, sys, urllib.request
 API="http://127.0.0.1:8765"
 def call(p,b): 
     r=urllib.request.Request(API+p,data=json.dumps(b).encode(),headers={"Content-Type":"application/json"},method="POST"); return json.loads(urllib.request.urlopen(r,timeout=300).read())
-con=sqlite3.connect("/Users/bhupeshdabas/backend-handler/data/jobhunter.db")
+con=sqlite3.connect(__import__("os").path.join(__import__("os").environ.get("JOBHUNTER_DATA") or __import__("os").path.join(__import__("os").path.dirname(__import__("os").path.abspath(__file__)), "..", "data"), "jobhunter.db"))
 norm=lambda s: re.sub(r"[^a-z0-9]","",(s or "").lower())
 db={(norm(c),norm(t)) for c,t in con.execute("SELECT company,title FROM jobs WHERE source='naukri'")}
 dbt={norm(t) for (c,t) in db}

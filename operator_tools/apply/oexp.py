@@ -1,6 +1,6 @@
 """oexp.py employer title smon syear [emon eyear|current] responsibilities: add one Oracle 'Experience' entry"""
 import json,subprocess,sys,urllib.request
-D="/Users/bhupeshdabas/backend-handler/operator_tools/apply/"
+D=__import__("os").path.join(__import__("os").path.abspath(__import__("os").path.join(__import__("os").path.dirname(__import__("os").path.abspath(__file__)), "..", "..")), "operator_tools/apply/")
 def call(p,b):
     r=urllib.request.Request("http://127.0.0.1:8765"+p,data=json.dumps(b).encode(),headers={"Content-Type":"application/json"},method="POST"); return json.loads(urllib.request.urlopen(r,timeout=60).read())
 emp,title,sm,sy,em,ey,resp=sys.argv[1:8]

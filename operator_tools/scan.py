@@ -5,10 +5,10 @@ def call(p,b=None,get=False):
     r=urllib.request.Request(API+p,data=None if get else json.dumps(b or {}).encode(),headers={"Content-Type":"application/json"},method="GET" if get else "POST")
     return json.loads(urllib.request.urlopen(r,timeout=300).read())
 days, pages, kws = sys.argv[1], int(sys.argv[2]), sys.argv[3:]
-seenf="/Users/bhupeshdabas/backend-handler/operator_tools/scan_seen.json"
+seenf=__import__("os").path.join(__import__("os").path.abspath(__import__("os").path.join(__import__("os").path.dirname(__import__("os").path.abspath(__file__)), "..")), "operator_tools/scan_seen.json")
 try: seen=json.load(open(seenf))
 except Exception: seen={}
-con=sqlite3.connect("/Users/bhupeshdabas/backend-handler/data/jobhunter.db")
+con=sqlite3.connect(__import__("os").path.join(__import__("os").environ.get("JOBHUNTER_DATA") or __import__("os").path.join(__import__("os").path.dirname(__import__("os").path.abspath(__file__)), "..", "data"), "jobhunter.db"))
 done={r[0] for r in con.execute("SELECT ext_id FROM jobs WHERE source='naukri' AND status IN ('applied','skipped')")}
 for k in kws:
     slug=re.sub(r"[^a-z0-9]+","-",k.lower()).strip("-")

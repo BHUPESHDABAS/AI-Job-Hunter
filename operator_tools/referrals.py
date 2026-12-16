@@ -16,6 +16,7 @@ Usage:
   python operator_tools/referrals.py --list         # print stored leads and their status
   python operator_tools/referrals.py --mark <referral id> sent|replied|referred|declined
 """
+import os
 import re
 import sqlite3
 import sys
@@ -31,7 +32,7 @@ import company_check as cc  # noqa: E402
 from jobhunter import config, db  # noqa: E402
 from jobhunter.textutil import company_key  # noqa: E402
 
-OUT = ROOT / "data" / "referrals.md"
+OUT = (Path(os.environ["JOBHUNTER_DATA"]) if os.environ.get("JOBHUNTER_DATA") else ROOT / "data") / "referrals.md"
 DTU = "Delhi Technological University"
 ENG = re.compile(r"(?i)\b(software|engineer|developer|sde|swe|backend|frontend|full[- ]?stack|tech lead|architect|ml|ai|"
                  r"data scientist|devops|platform|engineering manager|cto)\b")

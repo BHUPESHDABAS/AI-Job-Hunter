@@ -7,7 +7,7 @@ if not m:
     print("NOT A REDIRECT" if "Easy Apply" in d["aria"] else "UNKNOWN"); sys.exit(0)
 q = urllib.parse.parse_qs(urllib.parse.urlparse(m.group(1)).query)
 dest = (q.get("url") or [m.group(1)])[0]
-c = sqlite3.connect("/Users/bhupeshdabas/backend-handler/data/jobhunter.db")
+c = sqlite3.connect(__import__("os").path.join(__import__("os").environ.get("JOBHUNTER_DATA") or __import__("os").path.join(__import__("os").path.dirname(__import__("os").path.abspath(__file__)), "..", "..", "data"), "jobhunter.db"))
 meta = json.loads(c.execute("select meta from jobs where id=?", (jid,)).fetchone()[0] or "{}")
 meta.update({"careers_direct": dest, "easy_apply": False})
 c.execute("update jobs set meta=?, apply_url=? where id=?", (json.dumps(meta), dest, jid)); c.commit()

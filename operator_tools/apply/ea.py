@@ -1,7 +1,7 @@
 """LinkedIn Easy Apply driver: handles contact + resume steps, stops at questions / review. Usage: ea.py start <job_id> | ea.py next"""
 import json, re, sys, urllib.request, subprocess
 API = "http://127.0.0.1:8765"
-AG = ["python3", "/Users/bhupeshdabas/backend-handler/operator_tools/apply/ag.py"]
+AG = ["python3", __import__("os").path.join(__import__("os").path.abspath(__import__("os").path.join(__import__("os").path.dirname(__import__("os").path.abspath(__file__)), "..", "..")), "operator_tools/apply/ag.py")]
 def call(path, body=None, get=False):
     req = urllib.request.Request(API + path, data=None if get else json.dumps(body or {}).encode(), headers={"Content-Type": "application/json"})
     return json.loads(urllib.request.urlopen(req, timeout=180).read())

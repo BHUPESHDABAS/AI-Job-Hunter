@@ -15,6 +15,7 @@ Run operator_tools/company_check.py --pending first so companies have a gate res
 """
 import csv
 import json
+import os
 import re
 import sqlite3
 import sys
@@ -25,7 +26,7 @@ from pathlib import Path
 
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 ROOT = Path(__file__).resolve().parents[1]
-DB = ROOT / "data" / "jobhunter.db"
+DB = (Path(os.environ["JOBHUNTER_DATA"]) if os.environ.get("JOBHUNTER_DATA") else ROOT / "data") / "jobhunter.db"
 API = "http://127.0.0.1:8765"
 PENDING = "(j.status='shortlisted' OR (j.status='new' AND j.hidden=0))"
 BIG_TECH = re.compile(r"(?i)\b(google|alphabet|meta|facebook|amazon|aws|apple|netflix|microsoft|nvidia)\b")

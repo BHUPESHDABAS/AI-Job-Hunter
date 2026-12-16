@@ -1,6 +1,6 @@
 """triage.py <job_id>...: open each saved careers link, print required years + stack keywords."""
 import json,re,sqlite3,sys,time,urllib.request
-API="http://127.0.0.1:8765"; DB="/Users/bhupeshdabas/backend-handler/data/jobhunter.db"
+API="http://127.0.0.1:8765"; DB=__import__("os").path.join(__import__("os").environ.get("JOBHUNTER_DATA") or __import__("os").path.join(__import__("os").path.dirname(__import__("os").path.abspath(__file__)), "..", "..", "data"), "jobhunter.db")
 def call(p,b=None,get=False):
     r=urllib.request.Request(API+p,data=None if get else json.dumps(b or {}).encode(),headers={"Content-Type":"application/json"},method="GET" if get else "POST")
     return json.loads(urllib.request.urlopen(r,timeout=200).read())

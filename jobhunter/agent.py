@@ -8,10 +8,10 @@ import re
 
 from . import config, db
 from .browser import count_view
-from .config import DATA_DIR
+from .config import LOCAL_DIR
 from .formfill import COLLECT_JS, _set
 
-SHOT = DATA_DIR / "agent" / "shot.png"
+SHOT = LOCAL_DIR / "agent" / "shot.png"
 SHOT.parent.mkdir(exist_ok=True)
 STATE = {"page": None, "fields": {}}
 

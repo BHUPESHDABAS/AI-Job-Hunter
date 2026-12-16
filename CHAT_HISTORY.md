@@ -190,6 +190,19 @@ These were rebuilt from the session transcript after the original temp folder wa
 - **Filtered out tab:** cleared on every dashboard Run. `POST /api/filtered/clear?keep=N` clears it by hand.
 - **Expected CTC:** set per location (Delhi NCR vs outside) in the git-ignored `config/profile.yaml`; jobs posted below the minimum CTC are skipped.
 
+### 17 Dec: clearing the queue, cover letters, 24 h fetching, two machines
+- **Applied (9):** Akamai, PFI Innovation Centre, Oracle, HPE, Intellinet, Paxcom, Medknow (Wolters Kluwer), 5C Network and Needl AI (by email). The rest were skipped for 4+ years, closed postings, low ratings or agencies.
+- **Cover letters:** `cover_letters/make_cover_letter.py` writes a one-page PDF + text from the job description and profile. The header matches the resume, only profile facts are used, and missing skills are never mentioned. Approved by the user.
+- **Browser agent:**
+  - `upload` takes an optional `path`, so a cover letter can be attached, and targets only file inputs. A hidden Oracle field with a stale tag had caught the upload.
+  - New `frames` endpoint, so iframe-embedded forms (TalentRecruit) can be opened directly.
+- **Fetching:** `portals.max_posted_age_days: 1`. Naukri and LinkedIn keep only jobs posted today or yesterday, including LinkedIn special passes and recommendation lists, which had brought in jobs weeks or months old.
+- **Two machines:** the project also runs on a work laptop, never at the same time as this one.
+  - Data can live in a cloud-synced folder named by `JOBHUNTER_DATA`, with the database in `journal_mode=DELETE`.
+  - `serve` refuses to start while the other machine holds `in_use.json`.
+  - All operator tools now use that path. This also fixes old macOS paths left from the move to Windows.
+- **Repo hygiene:** `.gitignore` now excludes PDFs and Word files, databases, env files, keys, credentials and cookies. Salary figures are kept out of committed docs.
+
 ---
 
 ## 4. Rules we agreed (still in force)

@@ -1,12 +1,12 @@
 """Apply to one Naukri job: open → click Apply → report success or the questionnaire."""
 import json, sqlite3, sys, urllib.request, urllib.parse, re
 API = "http://127.0.0.1:8765"
-LAST = "/Users/bhupeshdabas/backend-handler/operator_tools/apply/last.json"
+LAST = __import__("os").path.join(__import__("os").path.abspath(__import__("os").path.join(__import__("os").path.dirname(__import__("os").path.abspath(__file__)), "..", "..")), "operator_tools/apply/last.json")
 def call(path, body=None):
     req = urllib.request.Request(API + path, data=json.dumps(body or {}).encode(), headers={"Content-Type": "application/json"})
     return json.loads(urllib.request.urlopen(req, timeout=180).read())
 jid = sys.argv[1]
-con = sqlite3.connect("/Users/bhupeshdabas/backend-handler/data/jobhunter.db")
+con = sqlite3.connect(__import__("os").path.join(__import__("os").environ.get("JOBHUNTER_DATA") or __import__("os").path.join(__import__("os").path.dirname(__import__("os").path.abspath(__file__)), "..", "..", "data"), "jobhunter.db"))
 url, comp, title = con.execute("SELECT url, company, title FROM jobs WHERE id=?", (jid,)).fetchone()
 try: call("/api/agent/close")
 except Exception: pass

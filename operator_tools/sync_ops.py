@@ -1,12 +1,12 @@
 """Record the jobs I applied to by hand (operator mode) in the dashboard DB as applied."""
 import json, re, sys
-sys.path.insert(0, "/Users/bhupeshdabas/backend-handler")
+sys.path.insert(0, __import__("os").path.abspath(__import__("os").path.join(__import__("os").path.dirname(__import__("os").path.abspath(__file__)), "..")))
 from jobhunter import db, ledger
 from jobhunter.scoring import company_key
 conn = db.connect(); now = db.now_iso()
-seen = json.load(open("/Users/bhupeshdabas/backend-handler/operator_tools/scan_seen.json"))
+seen = json.load(open(__import__("os").path.join(__import__("os").path.abspath(__import__("os").path.join(__import__("os").path.dirname(__import__("os").path.abspath(__file__)), "..")), "operator_tools/scan_seen.json")))
 n = 0
-for line in open("/Users/bhupeshdabas/backend-handler/operator_tools/operator_log.jsonl"):
+for line in open(__import__("os").path.join(__import__("os").path.abspath(__import__("os").path.join(__import__("os").path.dirname(__import__("os").path.abspath(__file__)), "..")), "operator_tools/operator_log.jsonl")):
     e = json.loads(line)
     if e["result"] != "applied": continue
     jid = "naukri:" + e["id"]

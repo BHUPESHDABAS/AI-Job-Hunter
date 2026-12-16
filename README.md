@@ -126,6 +126,18 @@ Claude drives the tool's Chrome through `/api/agent/*` while you handle logins, 
 - **Daily page views:** LinkedIn 500, Naukri 600.
 - **`.gitignore`:** now also excludes PDFs and Word files, databases, `.env` files, keys, credentials, cookies and generated cover letters.
 
+## Using two machines (shared data folder)
+
+Code syncs through GitHub. The data (database, ledger, queues, `profile.yaml`) can live in a cloud-synced folder (OneDrive, Google Drive or Dropbox) that both machines use. **Only one machine runs the app at a time.**
+
+- **`JOBHUNTER_DATA`:** set this environment variable on each machine to that machine's path of the synced folder. If it isn't set, everything stays in the project's `data/` folder as before.
+- **What is shared:** `jobhunter.db`, `job_ledger.csv`, queue files, `referrals.md` and, if you put it there, `profile.yaml`. The app reads `profile.yaml` from the shared folder first, then from `config/`.
+- **What stays per machine:** the browser profile (log in to LinkedIn, Naukri and other sites on each machine), agent screenshots, Claude's empty working folder, and your Claude Code login.
+- **Database mode:** in a shared folder the database runs as one self-contained file (SQLite `journal_mode=DELETE`), so the sync tool never copies a half-written side file.
+- **In-use guard:** `serve` writes `in_use.json` in the shared folder and deletes it when the server stops. If the other machine started it in the last 12 hours, `serve` refuses to start. Use `serve --force` only if that machine is already off.
+
+**Switching machines:** stop the server (Ctrl+C) → wait for the cloud app to show "up to date" → `git pull` on the other machine → start the server there.
+
 ## Daily schedule (optional)
 
 `scripts/com.jobhunter.daily.plist` runs the pipeline at 08:00, 13:00 and 19:00. The install and uninstall commands are in the file.
