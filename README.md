@@ -1,6 +1,6 @@
 # Job Hunter
 
-Personal job discovery, filtering and tracking for Full Stack / AI Engineer / Software Developer roles in Delhi NCR (plus remote India, and Bengaluru/Mumbai at a higher pay bar).
+Personal job discovery, filtering and tracking for Full Stack / AI Engineer / Software Developer roles in Delhi NCR (plus remote India, and Bengaluru, Mumbai, Pune and Hyderabad at a higher pay bar).
 
 ## Daily use
 
@@ -120,6 +120,11 @@ Claude drives the tool's Chrome through `/api/agent/*` while you handle logins, 
 .venv/Scripts/python cover_letters/make_cover_letter.py --job linkedin:<id> [--location "Noida, India"] [--notes "extra context"]
 .venv/Scripts/python cover_letters/make_cover_letter.py --company "Acme" --title "AI Engineer" --jd-file jd.txt
 ```
+
+### Target cities (17 Dec)
+- **Bengaluru, Mumbai, Pune and Hyderabad** are target cities alongside Delhi NCR and remote. They score just below NCR and remote (11 location points vs 15/14); other Indian cities score 3. The outside-NCR expected pay in `profile.yaml` applies there; nothing is hidden for pay.
+- **Searches:** Naukri searches every keyword in `delhi-ncr, bangalore, mumbai, pune, hyderabad` (40 searches a run, all 80 every 2 runs). LinkedIn adds the four cities to its locations (16 searches a run, all 80 every 5 runs, to stay under the 500 daily page views).
+- **Careers pages:** `config/companies.yaml` has a new section of stable product companies and GCCs in those cities; run `discover` after adding more.
 
 ### Settings changed
 - **Claude model:** `opus`, with a daily budget of 10 USD-equivalent (was `haiku` at 1).

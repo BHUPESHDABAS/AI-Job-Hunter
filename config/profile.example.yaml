@@ -70,7 +70,7 @@ form_answers:
   earliest_start: "Within 15–30 days (1-month notice, early release possible)"
   authorized_to_work_in_india: "Yes"
   needs_visa_sponsorship: "No"
-  willing_to_relocate: "Yes — Delhi NCR preferred; open to Bengaluru/Mumbai"
+  willing_to_relocate: "Yes — Delhi NCR preferred; open to Bengaluru, Mumbai, Pune, Hyderabad"
   education_school: "Delhi Technological University"
   education_degree: "B.Tech, Information Technology"
   graduation_year: "2025"
@@ -100,7 +100,7 @@ skill_years:
   CI/CD (GitHub Actions): 1.5
   Machine Learning / PyTorch / Computer Vision: 1
   Java / .NET / Go / Angular / PHP: 0
-relocation: "Yes for Delhi NCR; yes for Bengaluru/Mumbai"
+relocation: "Yes for Delhi NCR; yes for Bengaluru, Mumbai, Pune, Hyderabad"
 work_mode_ok: "Office, hybrid or remote"
 linkedin_numeric_answers: {current_ctc: 0, expected_ctc: 0, notice_days: 30}   # LinkedIn wants plain numbers
 gender: ""                         # used only where a form makes it mandatory

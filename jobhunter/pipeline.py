@@ -164,7 +164,7 @@ LLM_SYSTEM = ("You evaluate job postings for one specific candidate in India. Be
 LLM_TEMPLATE = """CANDIDATE
 {summary}
 Experience: ~{yrs} yrs full-time + ~{intern} months internships. Current CTC {ctc} LPA ({fixed} fixed).
-Soft salary targets: >= {ncr} LPA base in Delhi NCR, >= {blr} LPA in Bengaluru/Mumbai.
+Soft salary targets: >= {ncr} LPA base in Delhi NCR, >= {blr} LPA in Bengaluru/Mumbai/Pune/Hyderabad (also target cities). Other cities are not targets.
 Preferences: {stability} Well-funded or well-paying startups are welcome: do NOT mark "skip" just because a company is a startup; judge role fit and pay.
 
 JOBS

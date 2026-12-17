@@ -210,3 +210,124 @@ companies:
   - {name: Extuent, tier: 3, type: services}
   - {name: Rightsline, tier: 2, type: product}
   - {name: Dataart Technologies, tier: 1, type: services, aliases: [DataArt]}
+
+  # ---------- Target cities added 17 Dec 2026: Bengaluru / Mumbai / Pune / Hyderabad ----------
+  # Stable product companies and GCCs with engineering teams there. `discover` finds their careers feeds.
+  # Bengaluru — product / SaaS / AI
+  - {name: Stripe, tier: 1, type: mnc}
+  - {name: Coinbase, tier: 1, type: mnc}
+  - {name: MongoDB, tier: 1, type: mnc}
+  - {name: Elastic, tier: 1, type: mnc}
+  - {name: Okta, tier: 1, type: mnc}
+  - {name: Confluent, tier: 1, type: mnc}
+  - {name: Snowflake, tier: 1, type: mnc}
+  - {name: ServiceNow, tier: 1, type: mnc}
+  - {name: Workday, tier: 1, type: mnc}
+  - {name: Cisco, tier: 1, type: mnc}
+  - {name: Nutanix, tier: 1, type: mnc}
+  - {name: Cohesity, tier: 1, type: mnc}
+  - {name: NetApp, tier: 1, type: mnc}
+  - {name: Juniper Networks, tier: 1, type: mnc}
+  - {name: Arista Networks, tier: 1, type: mnc}
+  - {name: Palo Alto Networks, tier: 1, type: mnc}
+  - {name: Commvault, tier: 1, type: mnc}
+  - {name: SAP Labs India, tier: 1, type: mnc, aliases: [SAP]}
+  - {name: Visa, tier: 1, type: mnc}
+  - {name: PayPal, tier: 1, type: mnc}
+  - {name: Target, tier: 1, type: mnc, aliases: [Target Corporation India]}
+  - {name: Lowe's India, tier: 1, type: mnc, aliases: ["Lowe's"]}
+  - {name: Tesco Technology, tier: 1, type: mnc, aliases: [Tesco]}
+  - {name: Philips, tier: 1, type: mnc}
+  - {name: GE HealthCare, tier: 1, type: mnc}
+  - {name: Bosch Global Software Technologies, tier: 1, type: mnc, aliases: [Bosch]}
+  - {name: Mercedes-Benz Research and Development India, tier: 1, type: mnc, aliases: [Mercedes-Benz R&D India]}
+  - {name: Intel, tier: 1, type: mnc}
+  - {name: NVIDIA, tier: 1, type: mnc}
+  - {name: AMD, tier: 1, type: mnc}
+  - {name: Texas Instruments, tier: 1, type: mnc}
+  - {name: Zoho, tier: 1, type: product}
+  - {name: Myntra, tier: 1, type: product}
+  - {name: Udaan, tier: 2, type: product}
+  - {name: ShareChat, tier: 2, type: product, aliases: [Mohalla Tech]}
+  - {name: Ola, tier: 2, type: product, aliases: [ANI Technologies, Ola Electric, Krutrim]}
+  - {name: Navi, tier: 2, type: product, aliases: [Navi Technologies]}
+  - {name: Acko, tier: 2, type: product}
+  - {name: Go Digit, tier: 1, type: product, aliases: [Digit Insurance]}
+  - {name: Chargebee, tier: 2, type: product}
+  - {name: Whatfix, tier: 2, type: product}
+  - {name: Mindtickle, tier: 2, type: product}
+  - {name: Hasura, tier: 2, type: product}
+  - {name: Sprinto, tier: 2, type: product}
+  - {name: Amagi, tier: 2, type: product}
+  - {name: Hevo Data, tier: 2, type: product}
+  - {name: Uniphore, tier: 2, type: product}
+  - {name: Observe.AI, tier: 2, type: product}
+  - {name: Glean, tier: 1, type: product, greenhouse: gleanwork}
+  - {name: Gupshup, tier: 2, type: product}
+  - {name: Yellow.ai, tier: 2, type: product}
+  - {name: Locus, tier: 2, type: product}
+  - {name: Simplilearn, tier: 2, type: product}
+  - {name: Licious, tier: 2, type: product}
+  - {name: Cult.fit, tier: 2, type: product, aliases: [Curefit]}
+  - {name: Slice, tier: 2, type: product}
+  - {name: Jar, tier: 2, type: product}
+  - {name: Scaler, tier: 2, type: product, aliases: [InterviewBit]}
+  # Mumbai — fintech / media / product / GCC
+  - {name: Jio Platforms, tier: 1, type: product, aliases: [Jio, Reliance Jio]}
+  - {name: Upstox, tier: 2, type: product}
+  - {name: Angel One, tier: 1, type: product}
+  - {name: Media.net, tier: 1, type: product}
+  - {name: Morgan Stanley, tier: 1, type: mnc}
+  - {name: JPMorgan Chase, tier: 1, type: mnc, aliases: [JPMorgan, J.P. Morgan]}
+  - {name: Deutsche Bank, tier: 1, type: mnc}
+  - {name: Morningstar, tier: 1, type: mnc}
+  - {name: CRISIL, tier: 1, type: mnc}
+  - {name: Quantiphi, tier: 2, type: services}
+  - {name: Haptik, tier: 2, type: product}
+  - {name: BookMyShow, tier: 2, type: product}
+  - {name: InCred, tier: 2, type: product}
+  - {name: Kotak Mahindra Bank, tier: 1, type: product, aliases: [Kotak]}
+  - {name: LTIMindtree, tier: 1, type: services}
+  # Pune — product / SaaS / GCC
+  - {name: Persistent Systems, tier: 1, type: services}
+  - {name: Icertis, tier: 2, type: product}
+  - {name: Druva, tier: 2, type: product}
+  - {name: BMC Software, tier: 1, type: mnc}
+  - {name: Qualys, tier: 1, type: mnc}
+  - {name: PubMatic, tier: 1, type: product}
+  - {name: FirstCry, tier: 2, type: product}
+  - {name: Amdocs, tier: 1, type: mnc}
+  - {name: NICE, tier: 1, type: mnc}
+  - {name: Veritas Technologies, tier: 1, type: mnc}
+  - {name: Citi, tier: 1, type: mnc, aliases: [Citigroup, Citibank]}
+  - {name: Cummins, tier: 1, type: mnc}
+  - {name: Eaton, tier: 1, type: mnc}
+  - {name: KPIT Technologies, tier: 1, type: services, aliases: [KPIT]}
+  - {name: Bajaj Finserv, tier: 1, type: product}
+  - {name: Zensar Technologies, tier: 1, type: services, aliases: [Zensar]}
+  - {name: Seclore, tier: 2, type: product}
+  # Hyderabad — GCCs / product
+  - {name: Apple, tier: 1, type: mnc}
+  - {name: Novartis, tier: 1, type: mnc}
+  - {name: HighRadius, tier: 2, type: product}
+  - {name: Keka, tier: 2, type: product}
+  - {name: Phenom, tier: 2, type: product}
+  - {name: Thomson Reuters, tier: 1, type: mnc}
+  - {name: State Street, tier: 1, type: mnc}
+  - {name: Invesco, tier: 1, type: mnc}
+  - {name: Franklin Templeton, tier: 1, type: mnc}
+  - {name: Micron Technology, tier: 1, type: mnc, aliases: [Micron]}
+  - {name: Experian, tier: 1, type: mnc}
+  - {name: Wells Fargo, tier: 1, type: mnc}
+  - {name: Bank of America, tier: 1, type: mnc}
+  - {name: Goldman Sachs, tier: 1, type: mnc}
+  - {name: MSCI, tier: 1, type: mnc}
+  - {name: Electronic Arts, tier: 1, type: mnc, aliases: [EA]}
+  - {name: Pegasystems, tier: 1, type: mnc, aliases: [Pega]}
+  - {name: ADP, tier: 1, type: mnc}
+  - {name: Evernorth, tier: 1, type: mnc, aliases: [Cigna, Evernorth Health Services]}
+  - {name: Chubb, tier: 1, type: mnc}
+  - {name: Fanatics, tier: 1, type: mnc}
+  - {name: Providence India, tier: 1, type: mnc, aliases: [Providence]}
+  - {name: Credit Saison India, tier: 2, type: product}
+  - {name: Commure, tier: 2, type: product}

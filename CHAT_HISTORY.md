@@ -1,6 +1,6 @@
 # AI Job Hunter: working log and handover
 
-This is a step-by-step record of the sessions between Bhupesh and Claude Code (9–14 Dec 2026). It covers:
+This is a step-by-step record of the sessions between Bhupesh and Claude Code (9–18 Dec 2026). It covers:
 - what the project does
 - how Claude applies to jobs by driving Chrome
 - what was done each day
@@ -18,7 +18,7 @@ The list of jobs still to apply to is in [JOBS_LEFT_TO_APPLY.txt](JOBS_LEFT_TO_A
 ## 1. What the project is
 
 A personal job-search system for **Full Stack / AI Engineer / Software Developer** roles:
-- **Location:** Delhi NCR first, remote/hybrid India next, Bengaluru/Mumbai only at a higher pay bar.
+- **Location:** Delhi NCR first, remote/hybrid India next, then Bengaluru, Mumbai, Pune and Hyderabad at a higher pay bar (Pune and Hyderabad added 17 Dec).
 - **Experience:** about 1.4 years full-time plus internships.
 - **Preference:** stable, established companies.
 
@@ -122,6 +122,14 @@ These were rebuilt from the session transcript after the original temp folder wa
 - **Zoho Recruit:** dropdowns sit behind a freeze layer. Typing into the search box then ArrowDown + Enter works. The CAPTCHA is the user's.
 - **Keka:** resume parsing fills most fields but mixes up companies, so always check the work history. The CAPTCHA and consent are the user's.
 - **Darwinbox / SuccessFactors / Eightfold / Monsoon:** account or Google sign-in is the user's. Darwinbox's Cloudflare check is never bypassed.
+- **Greenhouse (new job-boards UI):**
+  - Dropdowns are comboboxes: type, then click the option by its full text. Check the result, because a near match can be picked ("India" matched "British Indian Ocean Territory"; "No" matched the "Yes, I will require…" visa option).
+  - Uploading a file removes that file input, so the `jh` field numbers shift. Re-read the fields before filling more.
+  - Pages that embed the form (Stripe, 2i) can be opened directly at `job-boards.greenhouse.io/embed/job_app?for=<board>&token=<id>`. The cover letter can be typed under "Enter manually".
+- **Rippling:** custom "Select" dropdowns all share the name "Select" and change name once chosen, so pick them from the last to the first. Resume parsing fills contact fields but uses the email on the resume, so set the login email again.
+- **Workday date fields:** clicking the month box can be blocked. Tab into it from the field before and type `MMYYYY`.
+- **SmartRecruiters:** a profile-photo file input comes before the resume input. `upload_any` now skips image-only inputs (takes effect after a server restart).
+- **Resume upload from Google Drive:** if the JobHunter folder isn't "Available offline", reading the resume times out and sites get a broken file (Greenhouse hangs, Rippling "upload failed"). Uploads now stop with a clear error instead.
 
 ---
 
@@ -203,6 +211,15 @@ These were rebuilt from the session transcript after the original temp folder wa
   - All operator tools now use that path. This also fixes old macOS paths left from the move to Windows.
 - **Repo hygiene:** `.gitignore` now excludes PDFs and Word files, databases, env files, keys, credentials and cookies. Salary figures are kept out of committed docs.
 
+### 18 Dec: target cities, Easy Apply and Naukri, then the redirect round
+- **Target cities:** Bengaluru, Mumbai, Pune and Hyderabad added to scoring, searches and the redirect queue; 114 more companies in `companies.yaml` (see README, "Target cities").
+- **Applied from the redirect / careers-page queue (15):** Apple (Fullstack Engineer, ETS), Aristocrat, Bain, Sopra Steria, Gartner, Deutsche Telekom Digital Labs (Fullstack Engineer – AI, through HuntingCube), Accenture (AGBG Full Stack), Fractal, IBM, Stripe (New Grad), Capco (AI/ML Engineer), Commure, myKaarma, NextWave Consulting, Agivant.
+- **Skipped:** mostly for asking 3+ to 9 years (Microsoft, Amazon, Google, Atlassian, Vanguard, Motorola, Snowflake, Paxcom, Clarisights, Ericsson), plus closed postings, off-stack roles (HPE QA, Capgemini SAP BTP, Ericsson LLM training, NICE strategist) and the user's own calls (Capco TPRM, Birdeye).
+- **Needs attention (status `shortlisted`, note starts "NEEDS ATTENTION"):** Deutsche Telekom AI Engineer – II (TurboHire, page 1 filled), Deutsche Telekom AI Engineer II – Python/LLM (hirist login), JPMorgan SE II (Oracle site outage), Hevo Associate SDE (Lever unreachable from the agent browser; user applying from their own browser).
+- **Deutsche Telekom exception:** the user chose to apply to these Deutsche Telekom roles even though they ask 4–6 years.
+- **Apply links:** the LinkedIn company-site link of every remaining redirect job is now saved (`careers_direct`), so the queue can be split into no-login and login-needed sites.
+- **Cover letters:** added wherever a form has a text box for one (text only, from the cover-letter tool, `--no-pdf`). File-only cover-letter fields are left empty.
+
 ---
 
 ## 4. Rules we agreed (still in force)
@@ -231,15 +248,16 @@ These were rebuilt from the session transcript after the original temp folder wa
 
 ---
 
-## 5. Current stage (14 Dec 2026)
+## 5. Current stage (18 Dec 2026)
 
-- **Database:** 176 jobs marked applied in total, 628 skipped, about 225 still open (not hidden).
-- **Next, in order** (full details and URLs in [JOBS_LEFT_TO_APPLY.txt](JOBS_LEFT_TO_APPLY.txt)):
-  1. Finish Lights Out, then the Easy Apply queue: Keen & Able, plus stretch roles TAC Security, Sutra.AI, Snapmint, Forage AI.
-  2. Naukri: KW Homes, CGI (Agentic AI), Ericsson (LLM Training), Analytic Minds.
-  3. Careers page: Qube Research (AI Solutions Engineer).
-  4. Redirect shortlist A, then B, then the jobs whose years haven't been read yet.
+- **Database:** 266 jobs marked applied in total, 1,345 skipped, 70 still open and visible (new or shortlisted).
+- **Redirect queue, next in order:**
+  1. **No-login sites:** 2i (AI Engineer, Greenhouse), SHL, R Systems, Meltwater, HTC, Revun, Zingroll, ID8NXT, Workafy, Aqilea, Zepcruit, and two Google Forms (Virohan, Helpline).
+  2. **Login-needed sites (about 36):** Workday, Oracle, Deloitte, PwC, MSD, Barclays, Optum and others.
+  3. **The four "NEEDS ATTENTION" jobs** above.
+- **Before the next apply session:** mark the Google Drive JobHunter folder "Available offline" so the resume can be attached.
 - **Later plans:**
+  - Finish the AmbitionBox company discovery for Delhi NCR, Noida and Gurgaon.
   - Referrals: rank LinkedIn connections and alumni from a connections export, and draft messages for the user to send.
   - More platforms: Instahyre, Hirist, Wellfound, Indeed/Foundit.
 

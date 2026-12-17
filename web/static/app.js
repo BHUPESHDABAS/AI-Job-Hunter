@@ -5,7 +5,7 @@ const STATUS_LABEL = {
   interviewing: "Interviewing", offer: "Offer", rejected: "Rejected", skipped: "Skipped",
 };
 const LOC_LABEL = {
-  ncr: "Delhi NCR", remote_india: "Remote · India", india_any: "India", metro_high: "Bengaluru/Mumbai",
+  ncr: "Delhi NCR", remote_india: "Remote · India", india_any: "India", metro_high: "BLR/Mumbai/Pune/Hyd",
   india_other: "Other India", remote_unclear: "Remote (unclear)", abroad: "Abroad",
 };
 const state = { tab: "today", timer: null };

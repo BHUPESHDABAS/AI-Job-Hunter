@@ -152,10 +152,23 @@ def fill(w, values: dict):
     return snap
 
 
+def _readable(path):
+    """Fail fast with a clear message if the file can't be read. A Google Drive file that isn't
+    marked "Available offline" can time out when read, and sites then get an empty or broken upload."""
+    try:
+        with open(path, "rb") as f:
+            head = f.read(5)
+    except OSError as e:
+        raise RuntimeError(f"can't read {path} ({e.strerror}); if it is in Google Drive, mark the folder 'Available offline'") from e
+    if not head:
+        raise RuntimeError(f"{path} is empty or not downloaded yet; mark the Drive folder 'Available offline'")
+    return path
+
+
 def upload_resume(w, fid, path=None):
     """Upload a file into input [data-jh=fid]; defaults to the resume (pass path for e.g. a cover letter)."""
     p = _current(w)
-    path = path or config.profile().get("resume_pdf")
+    path = _readable(path or config.profile().get("resume_pdf"))
     p.locator(f'input[type=file][data-jh="{fid}"]').last.set_input_files(path)
     p.wait_for_timeout(4000)
     snap = snapshot(w)
@@ -284,7 +297,15 @@ def fill_label(w, items: list):
 def upload_any(w):
     """Attach the resume to the first file input on the page (CSS locators pierce shadow DOM)."""
     p = _current(w)
-    p.locator("input[type=file]").first.set_input_files(config.profile().get("resume_pdf"))
+    inputs = p.locator("input[type=file]")
+    target = inputs.first
+    # skip profile-photo inputs (e.g. SmartRecruiters puts an image-only input before the resume one)
+    for i in range(inputs.count()):
+        acc = (inputs.nth(i).get_attribute("accept") or "").lower()
+        if not acc or not all(a.strip().startswith("image") or a.strip() in (".png", ".jpg", ".jpeg", ".gif") for a in acc.split(",")):
+            target = inputs.nth(i)
+            break
+    target.set_input_files(_readable(config.profile().get("resume_pdf")))
     p.wait_for_timeout(5000)
     snap = aria(w)
     snap["uploaded"] = config.profile().get("resume_pdf")

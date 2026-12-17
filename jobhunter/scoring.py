@@ -5,14 +5,16 @@ from .textutil import days_ago
 
 # ---------------- location ----------------
 NCR = ["delhi", "gurgaon", "gurugram", "noida", "ghaziabad", "faridabad", "ncr", "national capital region"]
-METRO_HIGH = ["bengaluru", "bangalore", "mumbai", "thane"]
-OTHER_INDIA = ["pune", "hyderabad", "chennai", "kolkata", "ahmedabad", "jaipur", "chandigarh", "mohali", "indore",
+# Target metros outside NCR (user, 17 Dec 2026): Bengaluru, Mumbai, Pune, Hyderabad. Expected pay there is the
+# outside-NCR figure in profile.yaml; jobs are never hidden for pay.
+METRO_HIGH = ["bengaluru", "bangalore", "mumbai", "navi mumbai", "thane", "pune", "hyderabad", "secunderabad"]
+OTHER_INDIA = ["chennai", "kolkata", "ahmedabad", "jaipur", "chandigarh", "mohali", "indore",
                "kochi", "coimbatore", "trivandrum", "thiruvananthapuram", "bhubaneswar", "lucknow", "nagpur",
                "vadodara", "surat", "mysore", "mysuru", "goa", "dehradun", "karnataka", "maharashtra", "telangana",
                "tamil nadu", "haryana", "uttar pradesh"]
-LOC_POINTS = {"ncr": 15, "remote_india": 14, "india_any": 10, "metro_high": 6, "india_other": 5, "remote_unclear": 3}
+LOC_POINTS = {"ncr": 15, "remote_india": 14, "metro_high": 11, "india_any": 10, "india_other": 3, "remote_unclear": 3}
 LOC_LABEL = {"ncr": "Delhi NCR", "remote_india": "Remote (India)", "india_any": "India (unspecified)",
-             "metro_high": "Bengaluru/Mumbai", "india_other": "Other India city", "remote_unclear": "Remote (unclear)",
+             "metro_high": "Bengaluru/Mumbai/Pune/Hyderabad", "india_other": "Other India city", "remote_unclear": "Remote (unclear)",
              "abroad": "Outside India"}
 
 

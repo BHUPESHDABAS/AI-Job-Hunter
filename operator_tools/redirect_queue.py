@@ -9,7 +9,7 @@ Sort order (each key only breaks ties of the one before):
 
 Flags (kept in order, checked before applying): !stack = off-stack title, !senior = senior title.
 Left out (listed at the end with the reason): 4+ yrs asked, posted CTC under 10 LPA,
-location outside Delhi NCR / remote / Bengaluru / Mumbai.
+location outside Delhi NCR / remote / Bengaluru / Mumbai / Pune / Hyderabad.
 
 Usage: python operator_tools/redirect_queue.py [--all] [--csv out.csv]
 """
@@ -21,7 +21,7 @@ DB = os.path.join(os.environ.get("JOBHUNTER_DATA") or os.path.join(ROOT, "data")
 
 BIG_TECH = re.compile(r"\b(google|alphabet|meta|facebook|amazon|aws|apple|netflix|microsoft|nvidia)\b", re.I)
 OK_LOC = re.compile(r"(?i)delhi|ncr|gurgaon|gurugram|noida|ghaziabad|faridabad|remote|work from home|anywhere|"
-                    r"bengaluru|bangalore|mumbai|navi mumbai|thane|^india$|india \(remote\)")
+                    r"bengaluru|bangalore|mumbai|navi mumbai|thane|pune|hyderabad|secunderabad|^india$|india \(remote\)")
 OFF_STACK = re.compile(r"(?i)(?<!\w)(\.net|c#)|\b(asp\.net|java(?!script)|scala|hadoop|golang|mulesoft|etl|shopify|html developer|"
                        r"noc|ran|fixedline|sre|linux|infra|databricks|data engineer|snowflake|compiler|geospatial)\b")
 SENIOR = re.compile(r"(?i)\b(senior|sr\.?|lead|principal|staff|specialist)\b")

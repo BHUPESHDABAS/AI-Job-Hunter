@@ -70,10 +70,11 @@ portals:
     keywords: [Full Stack Developer, AI Engineer, Software Engineer, Python Developer, Generative AI Engineer, Node.js Developer,
                Backend Developer, Software Developer, Gen AI Engineer, Agentic AI Engineer, Forward Deployed Engineer,
                LLM Engineer, Python Full Stack Developer, Applied AI Engineer, Software Development Engineer, AI Agent Developer]
-    locations: [delhi-ncr]
+    # Naukri city slugs. Bengaluru/Mumbai/Pune/Hyderabad added as target cities (user, 17 Dec 2026).
+    locations: [delhi-ncr, bangalore, mumbai, pune, hyderabad]
     experience: 2
     job_age_days: 7
-    searches_per_run: 16      # all keywords every run; + all 4 tabs of your Naukri "recommended jobs"
+    searches_per_run: 40      # 80 keyword×city searches → all covered every 2 runs (~140 views/run); + all 4 recommended tabs
     max_pages_per_search: 8   # daily (1-day) runs read every page; wider windows stop once a page has only stored jobs
     details_per_run: 45       # full descriptions, profile-recommended jobs first
     recommended: true         # Handpicked for you / Applies / Preferences / You might like
@@ -82,9 +83,9 @@ portals:
     enabled: true
     keywords: [Full Stack Developer, AI Engineer, Software Engineer, Generative AI Engineer, Python Developer, Backend Developer,
                Agentic AI Engineer, Forward Deployed Engineer, LLM Engineer, Software Development Engineer]
-    locations: [Gurugram, Noida, Delhi, India remote]
+    locations: [Gurugram, Noida, Delhi, India remote, Bengaluru, Mumbai, Pune, Hyderabad]   # 4 target cities added 17 Dec 2026
     experience_levels: "2,3"     # LinkedIn f_E: 2 = entry, 3 = associate
-    searches_per_run: 10        # 40 keyword×location searches → all covered every 4 runs
+    searches_per_run: 16        # 80 keyword×location searches → all covered every 5 runs (kept under the 500 daily view cap)
     max_pages: 3                # newest first; stops early once a page has only known jobs
     details_per_run: 35         # recommendation lists are read first
     recommended: true           # Jobs home: "based on your preferences", "match your profile", "top applicant"
